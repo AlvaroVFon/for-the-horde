@@ -6,6 +6,9 @@ Asistente de escritorio para **crear un personaje de la Horda en WoW: Forever
 personaje por ti: clica facción, raza, clase, escribe un nombre aleatorio y
 pulsa «Crear personaje» hasta que entra. Entonces para sola y suena la alarma.
 
+> 👉 **¿No eres técnico?** Lee **[LEEME.md](LEEME.md)**: la misma información
+> explicada paso a paso, sin tecnicismos.
+
 > ⚠️ **Riesgo real.** Automatizar clics puede ir contra los Términos de Uso de
 > Blizzard y conllevar sanciones en tu cuenta. Esta app **no** toca archivos del
 > juego, no inyecta código y no lee memoria, pero el riesgo existe. Úsala solo
