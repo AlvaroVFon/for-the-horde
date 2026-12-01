@@ -3,8 +3,9 @@
 Asistente de escritorio para **crear un personaje de la Horda en WoW: Forever
 (EU PvP)** cuando el lock de facción se abre. Vigila el estado en
 [hordeopen.com](https://hordeopen.com), y cuando hay ventana intenta crear el
-personaje por ti: clica facción, raza, clase, escribe un nombre aleatorio y
-pulsa «Crear personaje» hasta que entra. Entonces para sola y suena la alarma.
+personaje por ti: clica facción, raza, clase, escribe nombre y apellido
+aleatorios y pulsa «Crear personaje» hasta que entra. Entonces para sola y
+suena la alarma.
 
 > 👉 **¿No eres técnico?** Lee **[LEEME.md](LEEME.md)**: la misma información
 > explicada paso a paso, sin tecnicismos.
@@ -71,7 +72,7 @@ vez:
    recorte de esa zona.
    - Primero, algo de la **lista de personajes** (p. ej. «Entrar al mundo»).
    - Luego entras a **crear personaje**: Horda, raza, clase, (apariencia),
-     campo de nombre y botón de crear.
+     campos de nombre (nombre y apellido) y botón de crear.
    - Al final, provoca el **error de bloqueo** intentando crear y apunta el
      mensaje («This faction is currently unavailable» o similar).
 4. Los pasos opcionales (apariencia, confirmación, throttling, nombre ocupado,
@@ -111,8 +112,8 @@ izquierda (failsafe).
 | No reconoce la pantalla | **Para** y te avisa en vez de clicar a ciegas |
 | Detecta creación | Para, alarma y mensaje |
 
-Los intervalos, el límite de intentos y la lista de nombres se cambian en
-**Ajustes**.
+Los intervalos, el límite de intentos y las listas de nombres y apellidos se
+cambian en **Ajustes**.
 
 ## Compilar un .exe
 

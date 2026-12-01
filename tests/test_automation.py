@@ -23,6 +23,7 @@ POS = {
     "race": (220, 320),
     "class": (220, 430),
     "name": (640, 610),
+    "name2": (640, 550),
     "create": (1080, 650),
     "created": (640, 300),
     "lock": (640, 170),
@@ -36,6 +37,7 @@ SIZES = {
     "race": (90, 90),
     "class": (90, 90),
     "name": (260, 54),
+    "name2": (260, 54),
     "create": (240, 60),
     "created": (240, 70),
     "lock": (620, 56),
@@ -44,7 +46,7 @@ SIZES = {
     "name_taken": (620, 56),
 }
 
-STANDARD = ("horde", "race", "class", "name", "create", "created", "lock")
+STANDARD = ("horde", "race", "class", "name", "name2", "create", "created", "lock")
 
 
 # -- utilidades ----------------------------------------------------------------
@@ -165,7 +167,7 @@ def setup(tmp_path):
         )
 
     def screen(*extra: str) -> np.ndarray:
-        return render(patches, ("horde", "race", "class", "name", "create", *extra))
+        return render(patches, ("horde", "race", "class", "name", "name2", "create", *extra))
 
     screens = {
         "locked": screen("lock"),
@@ -208,13 +210,16 @@ def test_creates_character_when_window_opens(setup) -> None:
     assert engine.finished_reason == "created"
     assert any(e.kind == "finished" and e.data.get("reason") == "created" for e in events)
 
-    # Debe haber clicado horda, raza, clase, nombre y crear.
-    for key in ("horde", "race", "class", "name", "create"):
+    # Debe haber clicado horda, raza, clase, nombre, segundo nombre y crear.
+    for key in ("horde", "race", "class", "name", "name2", "create"):
         assert any(
             abs(x - POS[key][0]) <= 3 and abs(y - POS[key][1]) <= 3 for x, y in io.clicks
         ), f"no clicó {key}: {io.clicks}"
-    assert io.typed and io.typed[0]
-    assert ("ctrl", "a") in io.hotkeys
+    # Rellena los dos campos de nombre con nombres distintos.
+    assert len(io.typed) == 2
+    assert io.typed[0] and io.typed[1]
+    assert io.typed[0] != io.typed[1]
+    assert io.hotkeys.count(("ctrl", "a")) == 2
 
 
 def test_keeps_trying_while_locked(setup) -> None:
@@ -226,7 +231,7 @@ def test_keeps_trying_while_locked(setup) -> None:
     assert engine.finished_reason == "limit"
     assert engine.attempts == 2
     assert engine.created is False
-    assert len(io.clicks) == 10  # 5 por intento
+    assert len(io.clicks) == 12  # 6 por intento
     # Entre intentos debe esperar el intervalo configurado.
     assert clock.t > 30
 
@@ -260,7 +265,7 @@ def test_throttle_waits_and_keeps_going(setup) -> None:
 
     assert engine.finished_reason == "limit"
     assert any(e.kind == "result" and e.data.get("result") == "throttle" for e in events)
-    assert len(io.clicks) == 5
+    assert len(io.clicks) == 6
 
 
 def test_name_taken_tries_a_different_name(setup) -> None:
@@ -270,8 +275,21 @@ def test_name_taken_tries_a_different_name(setup) -> None:
     engine.run(max_attempts=2)
 
     assert engine.finished_reason == "limit"
-    assert len(io.typed) == 2
-    assert io.typed[0] != io.typed[1]
+    assert len(io.typed) == 4  # nombre y apellido por cada intento
+    assert io.typed[0] != io.typed[1]  # los dos campos del intento 1 no coinciden
+    assert io.typed[2] != io.typed[3]  # los dos campos del intento 2 no coinciden
+    assert io.typed[0] != io.typed[2]  # el nombre cambia entre intentos
+    assert io.typed[1] != io.typed[3]  # el apellido cambia entre intentos
+
+
+def test_uses_configured_names_and_surnames(setup) -> None:
+    tmp_path, cal, _patches, screens = setup
+    cfg = Config(jitter_pct=0, settle_s=1.2, click_delay_s=0.05, names=["Thrall"], surnames=["Garrosh"])
+    engine, io, _clock = make_engine(tmp_path, cal, screens, cfg=cfg)
+
+    engine.run(max_attempts=1)
+
+    assert io.typed == ["Thrall", "Garrosh"]
 
 
 def test_stop_request_stops_between_clicks(setup) -> None:
@@ -317,3 +335,11 @@ def test_name_generator_is_unique() -> None:
     gen = NameGenerator(seed=42)
     names = {gen.next() for _ in range(60)}
     assert len(names) == 60
+
+
+def test_surname_generator_prefers_configured_surnames() -> None:
+    gen = NameGenerator(["Stonefang", "Ragehowl"], seed=7)
+    assert gen.next() == "Stonefang"
+    assert gen.next() == "Ragehowl"
+    generated = gen.next()
+    assert generated[0].isupper()
