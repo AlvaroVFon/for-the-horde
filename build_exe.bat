@@ -12,16 +12,16 @@ echo Instalando PyInstaller...
 ".venv\Scripts\python.exe" -m pip install --quiet -r requirements-dev.txt
 if errorlevel 1 goto :error
 
-echo Generando dist\HordeHelper.exe ...
+echo Generando dist\ForTheHorde.exe ...
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onefile --windowed ^
-  --name "HordeHelper" ^
+  --name "ForTheHorde" ^
   --collect-submodules mss ^
   --exclude-module tkinter.test ^
-  horde_helper_launcher.py
+  for_the_horde_launcher.py
 if errorlevel 1 goto :error
 
 echo.
-echo Listo: dist\HordeHelper.exe
+echo Listo: dist\ForTheHorde.exe
 echo La carpeta data\ con config y calibracion se crea junto al .exe.
 pause
 goto :eof

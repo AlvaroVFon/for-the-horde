@@ -21,8 +21,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable
 
+from . import __version__
+
 API_URL = "https://hordeopen.com/api/status"
-USER_AGENT = "HordeHelper/0.1 (asistente personal; +https://hordeopen.com)"
+USER_AGENT = f"ForTheHorde/{__version__} (asistente personal; +https://github.com/AlvaroVFon/for-the-horde)"
 ATTRIBUTION = "Datos de Horde Open (https://hordeopen.com)"
 
 _CACHE_TTL_S = 20.0

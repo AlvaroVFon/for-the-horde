@@ -11,10 +11,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from horde_helper.automation import Engine, NameGenerator
-from horde_helper.config import Calibration, Config, Target, WindowInfo
-from horde_helper.gameio import FoundWindow, Rect
-from horde_helper.vision import save_patch
+from for_the_horde.automation import Engine, NameGenerator
+from for_the_horde.config import Calibration, Config, Target, WindowInfo
+from for_the_horde.gameio import FoundWindow, Rect
+from for_the_horde.vision import save_patch
 
 W, H = 1280, 720
 

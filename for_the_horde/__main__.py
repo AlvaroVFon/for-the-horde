@@ -1,4 +1,4 @@
-"""Punto de entrada: `python -m horde_helper`."""
+"""Punto de entrada: `python -m for_the_horde`."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _selftest() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="horde_helper", description=f"{__app_name__} — asistente para el lock de la Horda.")
+    parser = argparse.ArgumentParser(prog="for_the_horde", description=f"{__app_name__} — asistente para el lock de la Horda.")
     parser.add_argument("--data-dir", help="Carpeta donde guardar config/calibración (por defecto ./data).")
     parser.add_argument("--dry-run", action="store_true", help="No toca el juego: solo simula los clics.")
     parser.add_argument("--ruleset", choices=["eu-pvp", "eu-rppvp", "us-pvp", "us-rppvp"], help="Ruleset a vigilar.")

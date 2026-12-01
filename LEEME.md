@@ -1,4 +1,4 @@
-# Horde Helper — Guía para quien no quiere complicaciones
+# For The Horde — Guía para quien no quiere complicaciones
 
 Esta guía está escrita para alguien que **no tiene por qué saber nada de
 informática**. No hace falta saber programar ni entender qué es un archivo
@@ -59,15 +59,15 @@ El resto de la guía explica cada paso con detalle.
 ## Paso 1. Abrir el programa
 
 En la carpeta que te han pasado tiene que haber un archivo que se llama
-**HordeHelper.exe** (o, si no lo hay, uno que se llama **run.bat**).
+**ForTheHorde.exe** (o, si no lo hay, uno que se llama **run.bat**).
 
-**Si tienes HordeHelper.exe:**
+**Si tienes ForTheHorde.exe:**
 
 1. Haz **doble clic** en él.
 2. Es posible que Windows muestre un aviso azul que dice «Windows protegió tu
    PC». Es normal: el programa es nuevo y no está firmado. Pulsa **«Más
    información»** y luego **«Ejecutar de todas formas»**.
-3. Se abrirá una ventana llamada **Horde Helper**.
+3. Se abrirá una ventana llamada **For The Horde**.
 
 **Si solo tienes run.bat:**
 
@@ -77,7 +77,7 @@ En la carpeta que te han pasado tiene que haber un archivo que se llama
    `python.org/downloads` y, **muy importante**, cuando salga la primera
    pantalla del instalador, marca la casilla que dice **«Add python.exe to
    PATH»** antes de continuar. Después vuelve a hacer doble clic en run.bat.
-3. Se abrirá la misma ventana **Horde Helper**.
+3. Se abrirá la misma ventana **For The Horde**.
 
 No hay que instalar nada más.
 

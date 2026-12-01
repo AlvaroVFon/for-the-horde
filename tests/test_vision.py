@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from horde_helper.vision import encode_png, find, resize_nearest, to_gray
+from for_the_horde.vision import encode_png, find, resize_nearest, to_gray
 
 
 def texture(w: int, h: int, seed: int = 0) -> np.ndarray:

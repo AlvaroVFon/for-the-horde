@@ -1,7 +1,7 @@
 """Rutas de datos de la aplicación.
 
 Los ficheros de configuración y calibración viven en una carpeta `data/`
-junto al ejecutable (o junto al repo si se lanza con `python -m horde_helper`).
+junto al ejecutable (o junto al repo si se lanza con `python -m for_the_horde`).
 Así la app es portable: se puede copiar la carpeta a un USB o a otro PC.
 """
 
@@ -11,7 +11,7 @@ import os
 import sys
 from pathlib import Path
 
-ENV_DATA_DIR = "HORDE_HELPER_DATA"
+ENV_DATA_DIR = "FOR_THE_HORDE_DATA"
 
 
 def app_root() -> Path:

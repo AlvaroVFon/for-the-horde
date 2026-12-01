@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from horde_helper.gameio import Rect, take_patch
+from for_the_horde.gameio import Rect, take_patch
 
 
 def make_screen(w: int, h: int) -> np.ndarray:

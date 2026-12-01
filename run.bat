@@ -28,7 +28,7 @@ echo Instalando dependencias...
 ".venv\Scripts\python.exe" -m pip install --quiet -r requirements.txt
 if errorlevel 1 goto :error
 
-".venv\Scripts\python.exe" -m horde_helper %*
+".venv\Scripts\python.exe" -m for_the_horde %*
 goto :eof
 
 :error

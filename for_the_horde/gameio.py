@@ -140,7 +140,7 @@ def take_patch(
 
 def set_dpi_aware() -> None:
     """Coherencia entre coordenadas del ratón, GetClientRect y mss."""
-    if not IS_WINDOWS or os.environ.get("HORDE_HELPER_DPI_AWARE") == "0":
+    if not IS_WINDOWS or os.environ.get("FOR_THE_HORDE_DPI_AWARE") == "0":
         return
     try:
         # PER_MONITOR_AWARE_V2 = -4

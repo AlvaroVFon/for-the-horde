@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from horde_helper.api import ApiError, Status, parse_status
+from for_the_horde.api import ApiError, Status, parse_status
 
 FIXTURE = Path(__file__).parent / "fixtures" / "status_sample.json"
 

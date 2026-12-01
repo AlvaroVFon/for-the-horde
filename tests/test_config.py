@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from horde_helper.config import (
+from for_the_horde.config import (
     Calibration,
     Config,
     Target,

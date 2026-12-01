@@ -165,7 +165,7 @@ class CalibrationWizard(tk.Toplevel):
         existing: Calibration | None = None,
     ) -> None:
         super().__init__(master)
-        self.title("Calibrar Horde Helper")
+        self.title("Calibrar For The Horde")
         self.base_dir = base_dir
         self.on_done = on_done
         self.calibration = existing or Calibration()

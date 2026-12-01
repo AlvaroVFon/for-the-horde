@@ -1,0 +1,134 @@
+name: release
+
+# Release manual desde la pestaña Actions → "release" → Run workflow.
+#
+# La versión se toma de for_the_horde/__init__.py (__version__). Si rellenas el
+# campo "version" debe coincidir con ella: así el tag vX.Y.Z, el .exe y el
+# número que muestra la app nunca se descuadran.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión (ej. 0.2.0). Déjalo vacío para usar __version__ del código."
+        required: false
+        type: string
+      draft:
+        description: "Crear como borrador (no visible hasta publicarla a mano)"
+        required: false
+        type: boolean
+        default: false
+      prerelease:
+        description: "Marcar como pre-release"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolver y validar la versión
+        id: ver
+        shell: pwsh
+        run: |
+          $text = Get-Content for_the_horde/__init__.py -Raw
+          if ($text -notmatch '__version__\s*=\s*"([^"]+)"') {
+            throw "No encuentro __version__ en for_the_horde/__init__.py"
+          }
+          $src = $Matches[1]
+          $requested = "${{ inputs.version }}".Trim() -replace '^v', ''
+          $v = if ($requested -eq '') { $src } else { $requested }
+          if ($v -ne $src) {
+            throw "La versión pedida ($v) no coincide con __version__ ($src). Actualiza for_the_horde/__init__.py y vuelve a lanzar el workflow."
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "tag=v$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Versión: $v  (tag: v$v)"
+
+      - name: Comprobar que el tag no existe
+        shell: pwsh
+        run: |
+          git fetch --tags --force
+          git rev-parse --verify --quiet "refs/tags/${{ steps.ver.outputs.tag }}"
+          if ($LASTEXITCODE -eq 0) {
+            throw "El tag ${{ steps.ver.outputs.tag }} ya existe. Cambia la versión en for_the_horde/__init__.py."
+          }
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Construir el .exe
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed `
+            --name ForTheHorde `
+            --collect-submodules mss `
+            for_the_horde_launcher.py
+
+      - name: Empaquetar (exe + guía)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path pkg | Out-Null
+          Copy-Item dist/ForTheHorde.exe pkg/
+          Copy-Item LEEME.md pkg/
+          Compress-Archive -Path pkg/* -DestinationPath "ForTheHorde-windows-${{ steps.ver.outputs.version }}.zip" -Force
+          Get-ChildItem "ForTheHorde-windows-*.zip" | Format-Table Name, Length
+
+      - name: Redactar las notas
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.ver.outputs.tag }}"
+          $body = gh api "repos/${{ github.repository }}/releases/generate-notes" `
+            -f tag_name=$tag `
+            -f target_commitish="${{ github.sha }}" `
+            --jq .body
+
+          $header = Get-Content docs/release-header.md -Raw
+          ($header + "`n" + $body) | Set-Content release-notes.md -Encoding utf8
+          Get-Content release-notes.md -TotalCount 15
+
+      - name: Crear la release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.ver.outputs.tag }}"
+          $version = "${{ steps.ver.outputs.version }}"
+          $draft = "${{ inputs.draft }}" -eq "true"
+          $pre = "${{ inputs.prerelease }}" -eq "true"
+
+          $args = @(
+            $tag,
+            "ForTheHorde-windows-$version.zip",
+            "dist/ForTheHorde.exe",
+            "--title", "For The Horde $version",
+            "--notes-file", "release-notes.md",
+            "--target", "${{ github.sha }}"
+          )
+          if ($draft) { $args += "--draft" }
+          if ($pre) { $args += "--prerelease" }
+          if (-not $draft -and -not $pre) { $args += "--latest" }
+
+          gh release create @args
+
+      - name: Resumen
+        shell: pwsh
+        run: |
+          "### Release ${{ steps.ver.outputs.tag }} publicada" >> $env:GITHUB_STEP_SUMMARY
+          "https://github.com/${{ github.repository }}/releases/tag/${{ steps.ver.outputs.tag }}" >> $env:GITHUB_STEP_SUMMARY

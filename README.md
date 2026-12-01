@@ -1,4 +1,4 @@
-# Horde Helper
+# For The Horde
 
 Asistente de escritorio para **crear un personaje de la Horda en WoW: Forever
 (EU PvP)** cuando el lock de facción se abre. Vigila el estado en
@@ -11,8 +11,8 @@ pulsa «Crear personaje» hasta que entra. Entonces para sola y suena la alarma.
 
 ## Descargar (sin instalar nada)
 
-**[HordeHelper-windows.zip](https://github.com/AlvaroVFon/for-the-horde/releases/latest)**
-— Windows 10/11, ~23 MB. Descomprimir, doble clic en `HordeHelper.exe` y seguir
+**[ForTheHorde-windows.zip](https://github.com/AlvaroVFon/for-the-horde/releases/latest)**
+— Windows 10/11, ~23 MB. Descomprimir, doble clic en `ForTheHorde.exe` y seguir
 el `LEEME.md` que va dentro.
 
 El `.exe` lo compila GitHub Actions en cada push (tests incluidos), así que no
@@ -118,21 +118,37 @@ Los intervalos, el límite de intentos y la lista de nombres se cambian en
 
 ```bat
 run.bat            :: la primera vez, para crear el entorno
-build_exe.bat      :: genera dist\HordeHelper.exe
+build_exe.bat      :: genera dist\ForTheHorde.exe
 ```
 
 El `.exe` es autocontenido (no necesita Python instalado). Windows puede avisar
 de que no está firmado: *Más información → Ejecutar de todas formas*. La carpeta
 `data\` se crea junto al `.exe`.
 
-También hay un workflow de GitHub Actions
-(`.github/workflows/build-windows.yml`) que compila el `.exe` en cada push y lo
-deja como artefacto descargable.
+## Publicar una release
+
+Hay dos workflows en `.github/workflows/`:
+
+- **`build-windows.yml`** — en cada push a `main` (o a mano): instala, pasa los
+  tests y deja el `.exe` como artefacto. Sirve de red de seguridad.
+- **`release.yml`** — **manual**. Actions → *release* → *Run workflow*.
+
+Para publicar una versión:
+
+1. Sube el número en `for_the_horde/__init__.py` (`__version__ = "x.y.z"`) y
+   haz commit a `main`.
+2. Actions → *release* → *Run workflow*. Deja `version` vacío para usar la del
+   código (o escríbela; si no coincide, el workflow falla a propósito).
+3. El workflow pasa los tests, compila `ForTheHorde.exe`, empaqueta el zip con
+   el `LEEME.md`, crea el tag `vX.Y.Z` y publica la release con las notas
+   generadas y la cabecera de avisos de `docs/release-header.md`.
+
+Opciones del dispatch: `draft` (borrador, no visible) y `prerelease`.
 
 ## Estructura
 
 ```
-horde_helper/
+for_the_horde/
   api.py           cliente de hordeopen.com/api/status
   automation.py    motor de intentos (Python puro, testeable)
   calibration.py   asistente F2 para apuntar los botones
@@ -170,7 +186,7 @@ Recalibra (o al menos vuelve a capturar ese punto).
 La app se declara *DPI aware* al arrancar para que las coordenadas coincidan con
 las capturas. Si aun así ves desplazamientos, prueba a poner la escala de
 Windows al 100 % y recalibrar. También puedes arrancar con
-`set HORDE_HELPER_DPI_AWARE=0` antes de `run.bat` (a costa de mezclar
+`set FOR_THE_HORDE_DPI_AWARE=0` antes de `run.bat` (a costa de mezclar
 coordenadas en algunos equipos).
 
 **El juego dice «throttled».**

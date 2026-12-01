@@ -26,13 +26,13 @@ jobs:
       - name: Empaquetar exe
         run: |
           pyinstaller --noconfirm --clean --onefile --windowed `
-            --name HordeHelper `
+            --name ForTheHorde `
             --collect-submodules mss `
-            horde_helper_launcher.py
+            for_the_horde_launcher.py
 
       - name: Subir artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: HordeHelper-windows
-          path: dist/HordeHelper.exe
+          name: ForTheHorde-windows
+          path: dist/ForTheHorde.exe
           if-no-files-found: error
