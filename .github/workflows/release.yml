@@ -58,11 +58,16 @@ jobs:
       - name: Comprobar que el tag no existe
         shell: pwsh
         run: |
+          $tag = "${{ steps.ver.outputs.tag }}"
           git fetch --tags --force
-          git rev-parse --verify --quiet "refs/tags/${{ steps.ver.outputs.tag }}"
+          git rev-parse --verify --quiet "refs/tags/$tag" *> $null
           if ($LASTEXITCODE -eq 0) {
-            throw "El tag ${{ steps.ver.outputs.tag }} ya existe. Cambia la versión en for_the_horde/__init__.py."
+            throw "El tag $tag ya existe. Cambia la versión en for_the_horde/__init__.py."
           }
+          Write-Host "Tag $tag libre."
+          # git rev-parse sale con 1 cuando el tag no existe: es lo esperado y no
+          # debe marcar el step como fallido.
+          exit 0
 
       - name: Instalar dependencias
         run: |
@@ -113,7 +118,7 @@ jobs:
           $draft = "${{ inputs.draft }}" -eq "true"
           $pre = "${{ inputs.prerelease }}" -eq "true"
 
-          $args = @(
+          $ghArgs = @(
             $tag,
             "ForTheHorde-windows-$version.zip",
             "dist/ForTheHorde.exe",
@@ -121,11 +126,11 @@ jobs:
             "--notes-file", "release-notes.md",
             "--target", "${{ github.sha }}"
           )
-          if ($draft) { $args += "--draft" }
-          if ($pre) { $args += "--prerelease" }
-          if (-not $draft -and -not $pre) { $args += "--latest" }
+          if ($draft) { $ghArgs += "--draft" }
+          if ($pre) { $ghArgs += "--prerelease" }
+          if (-not $draft -and -not $pre) { $ghArgs += "--latest" }
 
-          gh release create @args
+          gh release create @ghArgs
 
       - name: Resumen
         shell: pwsh
