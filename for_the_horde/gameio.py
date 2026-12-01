@@ -170,6 +170,8 @@ if IS_WINDOWS:  # pragma: no cover - solo se ejecuta en Windows
     _user32.ClientToScreen.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
     _user32.GetForegroundWindow.restype = wintypes.HWND
     _user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+    _user32.IsIconic.argtypes = [wintypes.HWND]
+    _user32.IsIconic.restype = wintypes.BOOL
     _user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
     _user32.SetCursorPos.argtypes = [ctypes.c_int, ctypes.c_int]
     _user32.GetCursorPos.argtypes = [ctypes.POINTER(wintypes.POINT)]
@@ -343,7 +345,11 @@ class WindowsGameIO:
         for _ in range(3):
             if _user32.GetForegroundWindow() == hwnd:
                 return
-            _user32.ShowWindow(hwnd, _SW_RESTORE)
+            # Solo restauramos si de verdad está minimizada. Llamar a
+            # SW_RESTORE sobre una ventana maximizada (pantalla completa
+            # ventana) la des-maximiza y cambia el tamaño/resolución del juego.
+            if _user32.IsIconic(hwnd):
+                _user32.ShowWindow(hwnd, _SW_RESTORE)
             target_tid = _user32.GetWindowThreadProcessId(hwnd, None)
             my_tid = _kernel32.GetCurrentThreadId()
             attached = False

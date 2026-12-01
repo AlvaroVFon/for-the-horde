@@ -66,7 +66,7 @@ def test_calibration_roundtrip(tmp_path) -> None:
 def test_calibration_incomplete_detected(tmp_path) -> None:
     cal = Calibration()
     assert not cal.is_complete
-    for key in ("horde", "race", "class", "name", "name2", "create", "created", "lock"):
+    for key in ("horde", "race", "class", "customize", "name", "name2", "create", "created", "lock"):
         cal.targets[key] = Target(x_frac=0.1, y_frac=0.1, w=10, h=10, patch=f"patches/{key}.npy")
     assert cal.is_complete
 

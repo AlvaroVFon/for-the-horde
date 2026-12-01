@@ -15,9 +15,23 @@ from tkinter import messagebox, scrolledtext, ttk
 
 from . import __app_name__, __version__, paths
 from .api import ATTRIBUTION, Status, StatusPoller
-from .automation import Engine, EngineEvent, describe_calibration
+from .automation import (
+    CREATION_SCREEN_TARGETS,
+    ERROR_SCREEN_TARGETS,
+    LIST_SCREEN_TARGETS,
+    Engine,
+    EngineEvent,
+    describe_calibration,
+)
 from .calibration import CalibrationWizard
-from .config import VALID_RULESETS, Config, load_calibration, load_config, save_config
+from .config import (
+    REQUIRED_TARGETS,
+    VALID_RULESETS,
+    Config,
+    load_calibration,
+    load_config,
+    save_config,
+)
 from .gameio import IS_WINDOWS, create_game_io
 
 COLORS = {
@@ -485,19 +499,60 @@ class App(tk.Tk):
                 except Exception:
                     pass
 
-                missing = 0
+                # Búsqueda estricta: sin dar por válida la posición esperada.
+                # Cada pantalla tiene sus propios puntos, así que no se puede
+                # exigir que «created» o los avisos de error salgan aquí.
+                found = {
+                    key
+                    for key in self.calibration.targets
+                    if engine._locate(img, key, strict=True) is not None
+                }
+
+                on_creation = bool(found & CREATION_SCREEN_TARGETS)
+                on_list = bool(found & LIST_SCREEN_TARGETS)
+                if on_creation:
+                    expected = set(CREATION_SCREEN_TARGETS)
+                    self._engine_log("Pantalla detectada: creación de personaje.")
+                elif on_list:
+                    expected = set(LIST_SCREEN_TARGETS)
+                    self._engine_log("Pantalla detectada: lista de personajes.")
+                else:
+                    expected = set()
+                    self._engine_log(
+                        "No reconozco la pantalla actual. Abre la lista de personajes "
+                        "o la pantalla de creación y vuelve a comprobar."
+                    )
+
+                problems = 0
                 for key in self.calibration.targets:
-                    pos = engine._locate(img, key)
-                    if pos is None:
-                        missing += 1
+                    if key in found:
+                        self._engine_log(f"  {key}: encontrado")
+                    elif key in expected:
+                        problems += 1
                         self._engine_log(f"  {key}: NO encontrado")
+                    elif key in ERROR_SCREEN_TARGETS:
+                        self._engine_log(f"  {key}: no se ve ahora (solo sale con el aviso del juego)")
                     else:
-                        self._engine_log(f"  {key}: encontrado en {pos[0]},{pos[1]}")
-                self._engine_log(
-                    "Todo localizado. Puedes iniciar."
-                    if missing == 0
-                    else f"{missing} punto(s) sin localizar: recalibra esa zona o revisa el tamaño de la ventana."
-                )
+                        self._engine_log(f"  {key}: no está en esta pantalla")
+
+                missing = sorted(REQUIRED_TARGETS - set(self.calibration.targets))
+                if missing:
+                    problems += len(missing)
+                    self._engine_log(
+                        "Faltan puntos obligatorios en la calibración: "
+                        + ", ".join(missing)
+                        + ". Vuelve a calibrar."
+                    )
+
+                if not expected:
+                    self._engine_log("No he podido comprobar la calibración en esta pantalla.")
+                elif problems == 0:
+                    self._engine_log("Todo lo comprobable en esta pantalla está localizado. Puedes iniciar.")
+                else:
+                    self._engine_log(
+                        f"{problems} problema(s): recalibra los puntos marcados o revisa "
+                        "el tamaño de la ventana."
+                    )
                 self._engine_log(f"Captura guardada en {self.data_dir / 'ultima-captura.png'}")
             except Exception as exc:
                 self._engine_log(f"Comprobación fallida: {exc}")

@@ -71,8 +71,9 @@ vez:
    ventana del asistente se oculta sola para no tapar el juego y guarda un
    recorte de esa zona.
    - Primero, algo de la **lista de personajes** (p. ej. «Entrar al mundo»).
-   - Luego entras a **crear personaje**: Horda, raza, clase, (apariencia),
-     campos de nombre (nombre y apellido) y botón de crear.
+   - Luego entras a **crear personaje**: Horda, raza, clase, botón
+     **«Personalizar»**, (apariencia), campos de nombre (nombre y apellido) y
+     botón de crear.
    - Al final, provoca el **error de bloqueo** intentando crear y apunta el
      mensaje («This faction is currently unavailable» o similar).
 4. Los pasos opcionales (apariencia, confirmación, throttling, nombre ocupado,
@@ -84,7 +85,12 @@ tamaño ni la escala de UI de WoW después de calibrar.
 
 Cuando termines, pulsa **«Comprobar»**: hace una captura real, dice qué puntos
 encuentra y guarda `data/ultima-captura.png` para que veas exactamente lo que ve
-la app. Si algo sale «NO encontrado», recalibra ese punto.
+la app. Comprueba solo la pantalla en la que estés en ese momento (lista de
+personajes o creación); los avisos de error no salen salvo cuando el juego los
+muestra. Si algo de la pantalla actual sale «NO encontrado», recalibra ese punto.
+
+El juego debe estar en **ventana completa (maximizada)**, no en pantalla
+completa exclusiva: así no cambia la resolución al darle el foco.
 
 ## Uso diario
 

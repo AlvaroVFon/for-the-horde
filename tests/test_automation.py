@@ -22,6 +22,8 @@ POS = {
     "horde": (220, 210),
     "race": (220, 320),
     "class": (220, 430),
+    "customize": (900, 430),
+    "appearance": (1050, 500),
     "name": (640, 610),
     "name2": (640, 550),
     "create": (1080, 650),
@@ -36,6 +38,8 @@ SIZES = {
     "horde": (130, 60),
     "race": (90, 90),
     "class": (90, 90),
+    "customize": (170, 50),
+    "appearance": (170, 50),
     "name": (260, 54),
     "name2": (260, 54),
     "create": (240, 60),
@@ -46,7 +50,7 @@ SIZES = {
     "name_taken": (620, 56),
 }
 
-STANDARD = ("horde", "race", "class", "name", "name2", "create", "created", "lock")
+STANDARD = ("horde", "race", "class", "customize", "name", "name2", "create", "created", "lock")
 
 
 # -- utilidades ----------------------------------------------------------------
@@ -167,7 +171,7 @@ def setup(tmp_path):
         )
 
     def screen(*extra: str) -> np.ndarray:
-        return render(patches, ("horde", "race", "class", "name", "name2", "create", *extra))
+        return render(patches, ("horde", "race", "class", "customize", "name", "name2", "create", *extra))
 
     screens = {
         "locked": screen("lock"),
@@ -210,8 +214,9 @@ def test_creates_character_when_window_opens(setup) -> None:
     assert engine.finished_reason == "created"
     assert any(e.kind == "finished" and e.data.get("reason") == "created" for e in events)
 
-    # Debe haber clicado horda, raza, clase, nombre, segundo nombre y crear.
-    for key in ("horde", "race", "class", "name", "name2", "create"):
+    # Debe haber clicado horda, raza, clase, personalizar, nombre, segundo
+    # nombre y crear.
+    for key in ("horde", "race", "class", "customize", "name", "name2", "create"):
         assert any(
             abs(x - POS[key][0]) <= 3 and abs(y - POS[key][1]) <= 3 for x, y in io.clicks
         ), f"no clicó {key}: {io.clicks}"
@@ -231,7 +236,7 @@ def test_keeps_trying_while_locked(setup) -> None:
     assert engine.finished_reason == "limit"
     assert engine.attempts == 2
     assert engine.created is False
-    assert len(io.clicks) == 12  # 6 por intento
+    assert len(io.clicks) == 14  # 7 por intento
     # Entre intentos debe esperar el intervalo configurado.
     assert clock.t > 30
 
@@ -265,7 +270,7 @@ def test_throttle_waits_and_keeps_going(setup) -> None:
 
     assert engine.finished_reason == "limit"
     assert any(e.kind == "result" and e.data.get("result") == "throttle" for e in events)
-    assert len(io.clicks) == 6
+    assert len(io.clicks) == 7
 
 
 def test_name_taken_tries_a_different_name(setup) -> None:
@@ -290,6 +295,19 @@ def test_uses_configured_names_and_surnames(setup) -> None:
     engine.run(max_attempts=1)
 
     assert io.typed == ["Thrall", "Garrosh"]
+
+
+def test_strict_locate_does_not_use_expected_position(setup) -> None:
+    """La comprobación no debe decir «encontrado» si la plantilla no se ve."""
+    tmp_path, cal, _patches, screens = setup
+    engine, _io, _clock = make_engine(tmp_path, cal, screens)
+    engine._rect = Rect(0, 0, W, H)
+
+    blank = background()
+    assert engine._locate(blank, "horde", strict=True) is None
+    assert engine._locate(blank, "horde") == POS["horde"]
+
+    assert engine._locate(screens["locked"], "horde", strict=True) is not None
 
 
 def test_stop_request_stops_between_clicks(setup) -> None:

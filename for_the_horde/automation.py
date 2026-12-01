@@ -23,6 +23,7 @@ from .vision import find, load_patch, resize_nearest
 T_HORDE = "horde"
 T_RACE = "race"
 T_CLASS = "class"
+T_CUSTOMIZE = "customize"
 T_APPEARANCE = "appearance"
 T_NAME = "name"
 T_NAME2 = "name2"
@@ -50,7 +51,26 @@ ERROR_LABELS = {
 }
 
 # Objetivos sobre los que se clica.
-CLICKABLE_TARGETS = (T_HORDE, T_RACE, T_CLASS, T_APPEARANCE, T_NAME, T_NAME2, T_CREATE, T_CONFIRM)
+CLICKABLE_TARGETS = (
+    T_HORDE,
+    T_RACE,
+    T_CLASS,
+    T_CUSTOMIZE,
+    T_APPEARANCE,
+    T_NAME,
+    T_NAME2,
+    T_CREATE,
+    T_CONFIRM,
+)
+
+# Qué puntos pueden verse en cada pantalla. La comprobación de calibración no
+# puede exigir que estén todos a la vez: «created» vive en la lista de
+# personajes y los avisos de error solo aparecen cuando el juego los muestra.
+LIST_SCREEN_TARGETS = frozenset({T_CREATED})
+CREATION_SCREEN_TARGETS = frozenset(
+    {T_HORDE, T_RACE, T_CLASS, T_CUSTOMIZE, T_APPEARANCE, T_NAME, T_NAME2, T_CREATE, T_CONFIRM}
+)
+ERROR_SCREEN_TARGETS = frozenset({T_LOCK, T_THROTTLE, T_NAME_TAKEN, T_ALLIANCE})
 
 
 class AttemptResult(str, Enum):
@@ -267,6 +287,16 @@ class Engine:
 
         for key in (T_HORDE, T_RACE, T_CLASS):
             self._click_target(img, key, plan)
+
+        # La pantalla de nombre y apariencia se abre con «Personalizar». Hasta
+        # ese momento no se ven ni el botón de aleatorizar ni las cajas de
+        # nombre, así que volvemos a planificar sobre una captura nueva.
+        if T_CUSTOMIZE in self.calib.targets:
+            self._click_target(img, T_CUSTOMIZE, plan)
+            self._sleep_short(0.4)
+            img = self.io.screenshot()
+            plan = self._plan(img)
+
         if self.cfg.randomize_appearance and T_APPEARANCE in self.calib.targets:
             self._click_target(img, T_APPEARANCE, plan)
 
@@ -318,7 +348,10 @@ class Engine:
         self.io.click(self._rect.left + x, self._rect.top + y)
         self._sleep_short(self.cfg.click_delay_s)
 
-    def _locate(self, img: np.ndarray, key: str) -> tuple[int, int] | None:
+    def _locate(self, img: np.ndarray, key: str, strict: bool = False) -> tuple[int, int] | None:
+        """Localiza un punto. En modo estricto no usa la posición esperada como
+        comodín: si la plantilla no se ve, devuelve None. Es lo que necesita la
+        comprobación de calibración para no dar falsos positivos."""
         target = self.calib.targets.get(key)
         if target is None:
             return None
@@ -333,7 +366,7 @@ class Engine:
 
         tpl = self._patch(target)
         if tpl is None:
-            return (ex, ey) if target.mode == "patch" else None
+            return None if strict or target.mode == "patch" else (ex, ey)
         tpl = self._scaled(tpl, target)
         # El radio se aplica al centro, así que la región debe crecer medio
         # tamaño de plantilla para que el recorte quepa entero.
@@ -357,7 +390,7 @@ class Engine:
         # Los mensajes de error no llevan fallback: si no se ven, no están.
         if target.mode == "patch" or key in {k for k, _ in ERROR_TARGETS} | {T_CREATED}:
             return None
-        return ex, ey
+        return None if strict else (ex, ey)
 
     def _seen(self, img: np.ndarray, key: str) -> bool:
         return self._locate(img, key) is not None
@@ -488,4 +521,4 @@ def describe_calibration(cal: Calibration) -> str:
     return text
 
 
-REQUIRED_LABELS = {"horde", "race", "class", "name", "name2", "create", "created", "lock"}
+REQUIRED_LABELS = {"horde", "race", "class", "customize", "name", "name2", "create", "created", "lock"}

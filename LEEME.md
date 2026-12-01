@@ -109,6 +109,7 @@ Algunos pasos son opcionales: si no los tienes o no los ves, pulsa **Esc**
    - el botón o pestaña de la **Horda**;
    - la **raza** que vayas a usar (por ejemplo, Orco);
    - la **clase** que vayas a usar (por ejemplo, Guerrero);
+   - el botón **«Personalizar»**, que abre la pantalla de nombre y apariencia;
    - el botón de **apariencia aleatoria**, si lo hay (opcional);
    - las **dos cajas de nombre** (nombre y apellido: la versión actual del juego pide las dos);
    - el botón de **crear personaje**;

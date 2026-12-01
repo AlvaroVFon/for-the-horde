@@ -182,6 +182,7 @@ REQUIRED_TARGETS = {
     "horde",
     "race",
     "class",
+    "customize",
     "name",
     "name2",
     "create",

@@ -77,17 +77,26 @@ STEPS: tuple[Step, ...] = (
         True,
     ),
     Step(
+        "customize",
+        "Botón Personalizar",
+        "Con la raza y la clase ya elegidas, pulsa el botón «Personalizar» para abrir la pantalla "
+        "donde se pone el nombre y se elige la apariencia. Pon el cursor sobre ese botón y pulsa F2.",
+        (170, 50),
+        True,
+    ),
+    Step(
         "appearance",
         "Apariencia aleatoria (opcional)",
-        "Si tu pantalla de creación tiene un botón para aleatorizar la apariencia, apúntalo aquí. "
-        "Si no, pulsa Esc para saltar.",
+        "Ya en la pantalla de personalización, apunta el botón para aleatorizar la apariencia. "
+        "Si no lo ves, pulsa Esc para saltar.",
         (170, 50),
         False,
     ),
     Step(
         "name",
         "Primer campo de nombre",
-        "Cursor dentro de la primera caja donde se escribe el nombre del personaje.",
+        "Cursor dentro de la primera caja donde se escribe el nombre del personaje "
+        "(en la pantalla de personalización).",
         (260, 54),
         True,
     ),
