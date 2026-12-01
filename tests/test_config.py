@@ -21,6 +21,7 @@ def test_defaults_are_valid() -> None:
     assert cfg.ruleset == "eu-pvp"
     assert cfg.interval_locked_s >= cfg.interval_open_s
     assert cfg.names == []
+    assert cfg.surnames == []
 
 
 def test_normalized_clamps_values() -> None:
@@ -34,11 +35,12 @@ def test_normalized_clamps_values() -> None:
 
 
 def test_config_roundtrip(tmp_path) -> None:
-    cfg = Config(ruleset="us-pvp", names=["Thrall", "  Garrosh  ", ""])
+    cfg = Config(ruleset="us-pvp", names=["Thrall", "  Garrosh  ", ""], surnames=["Stonefang", "  ", "Ragehowl"])
     save_config(cfg, tmp_path)
     loaded = load_config(tmp_path)
     assert loaded.ruleset == "us-pvp"
     assert loaded.names == ["Thrall", "Garrosh"]
+    assert loaded.surnames == ["Stonefang", "Ragehowl"]
 
 
 def test_config_corrupt_recovers(tmp_path) -> None:
@@ -64,7 +66,7 @@ def test_calibration_roundtrip(tmp_path) -> None:
 def test_calibration_incomplete_detected(tmp_path) -> None:
     cal = Calibration()
     assert not cal.is_complete
-    for key in ("horde", "race", "class", "name", "create", "created", "lock"):
+    for key in ("horde", "race", "class", "name", "name2", "create", "created", "lock"):
         cal.targets[key] = Target(x_frac=0.1, y_frac=0.1, w=10, h=10, patch=f"patches/{key}.npy")
     assert cal.is_complete
 

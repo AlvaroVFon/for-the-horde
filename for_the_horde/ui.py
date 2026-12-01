@@ -39,6 +39,11 @@ def _now() -> str:
     return datetime.now().strftime("%H:%M:%S")
 
 
+def _split_names(raw: str) -> list[str]:
+    """Convierte el texto de un campo de nombres en una lista limpia."""
+    return [n.strip() for n in raw.replace("\n", ",").split(",") if n.strip()]
+
+
 def play_alarm(repeats: int = 6) -> None:
     """Tambores de guerra, versión humilde: pitidos graves y fuertes."""
     def _run() -> None:
@@ -104,6 +109,12 @@ class SettingsDialog(tk.Toplevel):
         self.names = tk.Text(frm, height=3, width=46, wrap="word")
         self.names.insert("1.0", ", ".join(self.cfg.names))
         self.names.grid(row=r, column=0, columnspan=3, sticky="we", pady=2)
+        r += 1
+        ttk.Label(frm, text="Apellidos preferidos (separados por coma)").grid(row=r, column=0, sticky="w", pady=(8, 2))
+        r += 1
+        self.surnames = tk.Text(frm, height=3, width=46, wrap="word")
+        self.surnames.insert("1.0", ", ".join(self.cfg.surnames))
+        self.surnames.grid(row=r, column=0, columnspan=3, sticky="we", pady=2)
 
         btns = ttk.Frame(frm)
         btns.grid(row=r + 1, column=0, columnspan=3, sticky="e", pady=(12, 0))
@@ -119,8 +130,8 @@ class SettingsDialog(tk.Toplevel):
                 return
         self.cfg.randomize_appearance = bool(self.randomize.get())
         self.cfg.confirm_dialog = bool(self.confirm.get())
-        raw = self.names.get("1.0", "end")
-        self.cfg.names = [n.strip() for n in raw.replace("\n", ",").split(",") if n.strip()]
+        self.cfg.names = _split_names(self.names.get("1.0", "end"))
+        self.cfg.surnames = _split_names(self.surnames.get("1.0", "end"))
         self.cfg.normalized()
         save_config(self.cfg, self.app.data_dir)
         self.app.log("Ajustes guardados.")

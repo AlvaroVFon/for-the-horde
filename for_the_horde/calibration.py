@@ -86,8 +86,15 @@ STEPS: tuple[Step, ...] = (
     ),
     Step(
         "name",
-        "Campo de nombre",
-        "Cursor dentro de la caja donde se escribe el nombre del personaje.",
+        "Primer campo de nombre",
+        "Cursor dentro de la primera caja donde se escribe el nombre del personaje.",
+        (260, 54),
+        True,
+    ),
+    Step(
+        "name2",
+        "Segundo campo de nombre",
+        "Cursor dentro de la segunda caja de nombre (apellido). La versión actual del juego pide rellenar las dos.",
         (260, 54),
         True,
     ),

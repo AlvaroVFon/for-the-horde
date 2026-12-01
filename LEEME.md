@@ -110,7 +110,7 @@ Algunos pasos son opcionales: si no los tienes o no los ves, pulsa **Esc**
    - la **raza** que vayas a usar (por ejemplo, Orco);
    - la **clase** que vayas a usar (por ejemplo, Guerrero);
    - el botón de **apariencia aleatoria**, si lo hay (opcional);
-   - la **caja del nombre** (donde se escribe el nombre);
+   - las **dos cajas de nombre** (nombre y apellido: la versión actual del juego pide las dos);
    - el botón de **crear personaje**;
    - el botón de **aceptar** de un aviso de confirmación, si aparece (opcional).
 3. Por último, **provoca el error de bloqueo**: intenta crear el personaje
@@ -172,8 +172,8 @@ Consejos que dan los jugadores:
 - Las oportunidades suelen ser **de noche, entre la 1:00 y las 5:00**, y duran
   desde unos segundos hasta unos 5 minutos.
 - También suele abrirse **justo después de un reinicio del servidor**.
-- Ten **dos o tres nombres pensados** de antemano: si el que pones está cogido,
-  se pierde tiempo.
+- Ten **dos o tres nombres y apellidos pensados** de antemano: si el que pones
+  está cogido, se pierde tiempo.
 - No hace falta que te quedes mirando: puedes dejarlo funcionando y hacer otra
   cosa **lejos del ordenador** (porque el ratón se mueve solo). Pero el
   ordenador tiene que estar encendido y el juego abierto.
@@ -229,7 +229,7 @@ No hay ninguna vergüenza en elegir esta. Es la que recomienda la propia página
 hordeopen.com:
 
 1. **Borra tus personajes de la Alianza** en ese servidor, si tienes.
-2. **Ten preparados** la raza, la clase y dos o tres nombres.
+2. **Ten preparados** la raza, la clase y dos o tres nombres y apellidos.
 3. **Activa el aviso por Discord** (o mira la página de vez en cuando). Te
    avisan en cuanto la Horda se abre.
 4. Cuando te avisen, **crea el personaje a mano lo más rápido que puedas**:

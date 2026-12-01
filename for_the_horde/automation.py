@@ -25,6 +25,7 @@ T_RACE = "race"
 T_CLASS = "class"
 T_APPEARANCE = "appearance"
 T_NAME = "name"
+T_NAME2 = "name2"
 T_CREATE = "create"
 T_CONFIRM = "confirm"
 T_CREATED = "created"
@@ -49,7 +50,7 @@ ERROR_LABELS = {
 }
 
 # Objetivos sobre los que se clica.
-CLICKABLE_TARGETS = (T_HORDE, T_RACE, T_CLASS, T_APPEARANCE, T_NAME, T_CREATE, T_CONFIRM)
+CLICKABLE_TARGETS = (T_HORDE, T_RACE, T_CLASS, T_APPEARANCE, T_NAME, T_NAME2, T_CREATE, T_CONFIRM)
 
 
 class AttemptResult(str, Enum):
@@ -148,6 +149,7 @@ class Engine:
         self._sleep_raw = sleeper
         self.rng = rng or random.Random()
         self.names = NameGenerator(config.names, seed=self.rng.randrange(1 << 30))
+        self.surnames = NameGenerator(config.surnames, seed=self.rng.randrange(1 << 30))
         self.attempts = 0
         self.created = False
         self.finished_reason: str | None = None
@@ -268,12 +270,16 @@ class Engine:
         if self.cfg.randomize_appearance and T_APPEARANCE in self.calib.targets:
             self._click_target(img, T_APPEARANCE, plan)
 
-        self._click_target(img, T_NAME, plan)
-        self.io.hotkey("ctrl", "a")
         name = self.names.next()
-        self._log(f"Nombre: {name}")
-        self.io.type_text(name)
-        self._sleep_short(self.cfg.click_delay_s)
+        surname = self.surnames.next()
+        # Dos nombres distintos: si coinciden, pedimos otro apellido.
+        for _ in range(5):
+            if surname.lower() != name.lower():
+                break
+            surname = self.surnames.next()
+        self._log(f"Nombre: {name} · Apellido: {surname}")
+        self._fill_field(img, T_NAME, name, plan)
+        self._fill_field(img, T_NAME2, surname, plan)
 
         self._click_target(img, T_CREATE, plan)
         if self.cfg.confirm_dialog and T_CONFIRM in self.calib.targets:
@@ -282,6 +288,13 @@ class Engine:
             self._click_target(img2, T_CONFIRM, plan)
 
         return self._wait_result()
+
+    def _fill_field(self, img: np.ndarray, key: str, text: str, plan: dict[str, tuple[int, int]]) -> None:
+        """Clica un campo de texto, lo vacía y escribe el valor."""
+        self._click_target(img, key, plan)
+        self.io.hotkey("ctrl", "a")
+        self.io.type_text(text)
+        self._sleep_short(self.cfg.click_delay_s)
 
     def _plan(self, img: np.ndarray) -> dict[str, tuple[int, int]]:
         """Localiza de golpe los botones sobre una sola captura."""
@@ -475,4 +488,4 @@ def describe_calibration(cal: Calibration) -> str:
     return text
 
 
-REQUIRED_LABELS = {"horde", "race", "class", "name", "create", "created", "lock"}
+REQUIRED_LABELS = {"horde", "race", "class", "name", "name2", "create", "created", "lock"}

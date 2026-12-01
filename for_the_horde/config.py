@@ -36,6 +36,7 @@ class Config:
     randomize_appearance: bool = True
     confirm_dialog: bool = False
     names: list[str] = field(default_factory=list)
+    surnames: list[str] = field(default_factory=list)
     alarm_repeats: int = 6
     log_to_file: bool = True
     version: int = CONFIG_VERSION
@@ -51,6 +52,7 @@ class Config:
         self.click_delay_s = _clamp(self.click_delay_s, 0.1, 3, 0.35)
         self.alarm_repeats = int(_clamp(self.alarm_repeats, 1, 30, 6))
         self.names = [n.strip() for n in self.names if n and n.strip()][:50]
+        self.surnames = [n.strip() for n in self.surnames if n and n.strip()][:50]
         if self.ruleset not in VALID_RULESETS:
             self.ruleset = "eu-pvp"
         return self
@@ -181,6 +183,7 @@ REQUIRED_TARGETS = {
     "race",
     "class",
     "name",
+    "name2",
     "create",
     "created",
     "lock",
