@@ -31,6 +31,7 @@ T_CREATE = "create"
 T_CONFIRM = "confirm"
 T_CREATED = "created"
 T_LOCK = "lock"
+T_ERROR_ACCEPT = "error_accept"
 T_THROTTLE = "throttle"
 T_NAME_TAKEN = "name_taken"
 T_ALLIANCE = "alliance"
@@ -70,7 +71,7 @@ LIST_SCREEN_TARGETS = frozenset({T_CREATED})
 CREATION_SCREEN_TARGETS = frozenset(
     {T_HORDE, T_RACE, T_CLASS, T_CUSTOMIZE, T_APPEARANCE, T_NAME, T_NAME2, T_CREATE, T_CONFIRM}
 )
-ERROR_SCREEN_TARGETS = frozenset({T_LOCK, T_THROTTLE, T_NAME_TAKEN, T_ALLIANCE})
+ERROR_SCREEN_TARGETS = frozenset({T_LOCK, T_ERROR_ACCEPT, T_THROTTLE, T_NAME_TAKEN, T_ALLIANCE})
 
 
 class AttemptResult(str, Enum):
@@ -267,6 +268,11 @@ class Engine:
                 interval = max(4.0, interval / 4)
                 self._emit("result", "Nombre ocupado: pruebo con otro.", result=result.value)
 
+            # Cierra el aviso del juego antes de esperar. Si no, el diálogo se
+            # queda encima y el siguiente intento clica a ciegas sobre él.
+            if result in (AttemptResult.LOCKED, AttemptResult.THROTTLE, AttemptResult.NAME_TAKEN):
+                self._accept_dialog()
+
             if limit and self.attempts >= limit:
                 self._finish("limit", f"Alcanzado el límite de {limit} intentos.")
                 return
@@ -283,19 +289,26 @@ class Engine:
         self._check_stop()
 
         img = self.io.screenshot()
-        plan = self._plan(img)
 
-        for key in (T_HORDE, T_RACE, T_CLASS):
-            self._click_target(img, key, plan)
-
-        # La pantalla de nombre y apariencia se abre con «Personalizar». Hasta
-        # ese momento no se ven ni el botón de aleatorizar ni las cajas de
-        # nombre, así que volvemos a planificar sobre una captura nueva.
-        if T_CUSTOMIZE in self.calib.targets:
-            self._click_target(img, T_CUSTOMIZE, plan)
-            self._sleep_short(0.4)
-            img = self.io.screenshot()
+        # Si venimos de aceptar un aviso, el juego puede seguir en la pantalla
+        # de personalización con el nombre ya puesto. En ese caso no volvemos a
+        # pulsar Horda/Raza/Clase/Personalizar: repetiríamos clics a ciegas.
+        # El campo de nombre solo existe después de «Personalizar».
+        already_customizing = self._locate(img, T_NAME, strict=True) is not None
+        if not already_customizing:
             plan = self._plan(img)
+            for key in (T_HORDE, T_RACE, T_CLASS):
+                self._click_target(img, key, plan)
+
+            # La pantalla de nombre y apariencia se abre con «Personalizar».
+            # Hasta ese momento no se ven ni el botón de aleatorizar ni las
+            # cajas de nombre, así que replanificamos sobre una captura nueva.
+            if T_CUSTOMIZE in self.calib.targets:
+                self._click_target(img, T_CUSTOMIZE, plan)
+                self._sleep_short(0.4)
+                img = self.io.screenshot()
+
+        plan = self._plan(img)
 
         if self.cfg.randomize_appearance and T_APPEARANCE in self.calib.targets:
             self._click_target(img, T_APPEARANCE, plan)
@@ -324,6 +337,28 @@ class Engine:
         self._click_target(img, key, plan)
         self.io.hotkey("ctrl", "a")
         self.io.type_text(text)
+        self._sleep_short(self.cfg.click_delay_s)
+
+    def _accept_dialog(self) -> None:
+        """Cierra el aviso de error del juego para poder reintentar.
+
+        Sin esto, el diálogo de bloqueo se queda encima y el siguiente intento
+        clica sobre él en vez de volver a crear el personaje.
+        """
+        self._check_stop()
+        if T_ERROR_ACCEPT not in self.calib.targets:
+            # Aviso sin botón calibrado: si se cierra solo, el bucle sigue; si
+            # es un diálogo modal, el usuario debe calibrar su botón «Aceptar».
+            return
+        img = self.io.screenshot()
+        pos = self._locate(img, T_ERROR_ACCEPT, strict=True)
+        if pos is not None:
+            x, y = pos
+            self.io.click(self._rect.left + x, self._rect.top + y)
+        else:
+            # El botón está calibrado pero no se ve: probamos Enter, que suele
+            # activar el botón por defecto del diálogo.
+            self.io.hotkey("enter")
         self._sleep_short(self.cfg.click_delay_s)
 
     def _plan(self, img: np.ndarray) -> dict[str, tuple[int, int]]:

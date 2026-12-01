@@ -134,6 +134,16 @@ STEPS: tuple[Step, ...] = (
         0.86,
     ),
     Step(
+        "error_accept",
+        "Aceptar del aviso de bloqueo (opcional)",
+        "Con ese aviso todavía en pantalla, apunta el botón «Aceptar»/«OK» que lo cierra. "
+        "Es lo que permite reintentar en bucle; si el aviso se cierra solo, pulsa Esc.",
+        (170, 50),
+        False,
+        0.12,
+        0.05,
+    ),
+    Step(
         "throttle",
         "Mensaje de throttling (opcional)",
         "Opcional: el aviso de «Creation of that type of character is currently throttled». "
@@ -185,6 +195,16 @@ class CalibrationWizard(tk.Toplevel):
         self.base_dir = base_dir
         self.on_done = on_done
         self.calibration = existing or Calibration()
+        if start_step == 0 and existing is not None and existing.targets:
+            # Si ya hay calibración, empezamos por el primer punto que falte:
+            # así añadir un paso nuevo (p. ej. el aceptar del aviso) no obliga
+            # a repetir todos los anteriores.
+            first_missing = next(
+                (i for i, step in enumerate(STEPS) if step.key not in existing.targets),
+                None,
+            )
+            if first_missing is not None:
+                start_step = first_missing
         self.index = start_step
         self._capturing = False
         self._f2_was_down = False

@@ -75,9 +75,11 @@ vez:
      **«Personalizar»**, (apariencia), campos de nombre (nombre y apellido) y
      botón de crear.
    - Al final, provoca el **error de bloqueo** intentando crear y apunta el
-     mensaje («This faction is currently unavailable» o similar).
-4. Los pasos opcionales (apariencia, confirmación, throttling, nombre ocupado,
-   Alianza) se saltan con **Esc**. Cuantos más apuntes, mejor interpreta la app
+     mensaje («This faction is currently unavailable» o similar). Si el aviso
+     tiene un botón **«Aceptar»**, apúntalo también: la app lo pulsará para
+     cerrar el error y reintentar en bucle.
+4. Los pasos opcionales (apariencia, aceptar del aviso de bloqueo,
+   confirmación, throttling, nombre ocupado, Alianza) se saltan con **Esc**. Cuantos más apuntes, mejor interpreta la app
    lo que pasa, pero con los obligatorios ya funciona.
 
 Consejo: pon la ventana del asistente arrimada a una esquina y no cambies el

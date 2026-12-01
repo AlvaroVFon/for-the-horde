@@ -29,6 +29,7 @@ POS = {
     "create": (1080, 650),
     "created": (640, 300),
     "lock": (640, 170),
+    "error_accept": (640, 470),
     "alliance": (640, 170),
     "throttle": (640, 170),
     "name_taken": (640, 170),
@@ -45,6 +46,7 @@ SIZES = {
     "create": (240, 60),
     "created": (240, 70),
     "lock": (620, 56),
+    "error_accept": (170, 50),
     "alliance": (680, 56),
     "throttle": (680, 56),
     "name_taken": (620, 56),
@@ -84,6 +86,11 @@ def render(patches: dict[str, np.ndarray], keys) -> np.ndarray:
     return img
 
 
+def clicked(io: "FakeIO", key: str) -> list[tuple[int, int]]:
+    cx, cy = POS[key]
+    return [(x, y) for x, y in io.clicks if abs(x - cx) <= 3 and abs(y - cy) <= 3]
+
+
 class FakeClock:
     def __init__(self) -> None:
         self.t = 0.0
@@ -100,7 +107,7 @@ class FakeIO:
         self.rect = Rect(0, 0, W, H)
         self.screens = screens
         self.after_create = after_create
-        self.state = "locked"
+        self.state = "start"
         self.clicks: list[tuple[int, int]] = []
         self.typed: list[str] = []
         self.hotkeys: list[tuple[str, ...]] = []
@@ -121,8 +128,17 @@ class FakeIO:
 
     def click(self, x: int, y: int) -> None:
         self.clicks.append((x, y))
-        if abs(x - POS["create"][0]) <= 3 and abs(y - POS["create"][1]) <= 3:
+        if (
+            abs(x - POS["customize"][0]) <= 3
+            and abs(y - POS["customize"][1]) <= 3
+            and self.state == "start"
+        ):
+            self.state = "customize"
+        elif abs(x - POS["create"][0]) <= 3 and abs(y - POS["create"][1]) <= 3:
             self.state = self.after_create
+        elif abs(x - POS["error_accept"][0]) <= 3 and abs(y - POS["error_accept"][1]) <= 3:
+            # Aceptar el aviso devuelve al juego a la pantalla de personalización.
+            self.state = "customize"
 
     def type_text(self, text: str) -> None:
         self.typed.append(text)
@@ -152,7 +168,7 @@ class FakeSource:
 
 @pytest.fixture()
 def setup(tmp_path):
-    keys = (*STANDARD, "alliance", "throttle", "name_taken")
+    keys = (*STANDARD, "alliance", "throttle", "name_taken", "error_accept")
     patches = {key: texture(*SIZES[key], seed=i + 1) for i, key in enumerate(keys)}
     cal = Calibration(window=WindowInfo(title="World of Warcraft", exe="wow.exe", client_w=W, client_h=H))
     for key in keys:
@@ -170,15 +186,16 @@ def setup(tmp_path):
             ry_frac=0.03,
         )
 
-    def screen(*extra: str) -> np.ndarray:
-        return render(patches, ("horde", "race", "class", "customize", "name", "name2", "create", *extra))
-
+    start_targets = ("horde", "race", "class", "customize")
+    customize_targets = ("name", "name2", "create")
     screens = {
-        "locked": screen("lock"),
+        "start": render(patches, start_targets),
+        "customize": render(patches, customize_targets),
+        "locked": render(patches, (*customize_targets, "lock", "error_accept")),
         "created": render(patches, ("created",)),
-        "alliance": screen("alliance"),
-        "throttle": screen("throttle"),
-        "name_taken": screen("name_taken"),
+        "alliance": render(patches, (*customize_targets, "alliance", "error_accept")),
+        "throttle": render(patches, (*customize_targets, "throttle", "error_accept")),
+        "name_taken": render(patches, (*customize_targets, "name_taken", "error_accept")),
         "blank": background(),
     }
     return tmp_path, cal, patches, screens
@@ -236,7 +253,7 @@ def test_keeps_trying_while_locked(setup) -> None:
     assert engine.finished_reason == "limit"
     assert engine.attempts == 2
     assert engine.created is False
-    assert len(io.clicks) == 14  # 7 por intento
+    assert len(io.clicks) == 12  # 8 el primer intento + 4 el segundo
     # Entre intentos debe esperar el intervalo configurado.
     assert clock.t > 30
 
@@ -270,7 +287,7 @@ def test_throttle_waits_and_keeps_going(setup) -> None:
 
     assert engine.finished_reason == "limit"
     assert any(e.kind == "result" and e.data.get("result") == "throttle" for e in events)
-    assert len(io.clicks) == 7
+    assert len(io.clicks) == 8
 
 
 def test_name_taken_tries_a_different_name(setup) -> None:
@@ -307,7 +324,24 @@ def test_strict_locate_does_not_use_expected_position(setup) -> None:
     assert engine._locate(blank, "horde", strict=True) is None
     assert engine._locate(blank, "horde") == POS["horde"]
 
-    assert engine._locate(screens["locked"], "horde", strict=True) is not None
+    assert engine._locate(screens["start"], "horde", strict=True) is not None
+
+
+def test_accepts_error_and_retries_from_customize_screen(setup) -> None:
+    """Tras el error de bloqueo se acepta el aviso y no se repite el inicio."""
+    tmp_path, cal, _patches, screens = setup
+    engine, io, _clock = make_engine(tmp_path, cal, screens, after_create="locked")
+
+    engine.run(max_attempts=2)
+
+    # Un clic en «Aceptar» por cada aviso de bloqueo.
+    assert len(clicked(io, "error_accept")) == 2
+    # Horda/Raza/Clase/Personalizar solo se pulsan la primera vez.
+    for key in ("horde", "race", "class", "customize"):
+        assert len(clicked(io, key)) == 1, f"{key}: {clicked(io, key)}"
+    # Pero sí vuelve a rellenar nombres y pulsar Crear en el segundo intento.
+    assert len(clicked(io, "create")) == 2
+    assert len(io.typed) == 4
 
 
 def test_stop_request_stops_between_clicks(setup) -> None:

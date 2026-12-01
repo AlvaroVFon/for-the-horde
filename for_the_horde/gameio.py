@@ -24,6 +24,7 @@ GAME_TITLE_HINTS = ("world of warcraft",)
 VK_F8 = 0x77  # parada de emergencia
 VK_F2 = 0x71  # capturar punto en la calibración
 VK_ESCAPE = 0x1B
+VK_RETURN = 0x0D
 VK_CONTROL = 0x11
 VK_A = 0x41
 
@@ -396,6 +397,8 @@ class WindowsGameIO:
             "a": VK_A,
             "escape": VK_ESCAPE,
             "esc": VK_ESCAPE,
+            "enter": VK_RETURN,
+            "return": VK_RETURN,
         }
         codes = [vk[k.lower()] for k in keys if k.lower() in vk]
         for code in codes:

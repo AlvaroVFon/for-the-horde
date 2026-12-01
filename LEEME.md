@@ -119,6 +119,9 @@ Algunos pasos son opcionales: si no los tienes o no los ves, pulsa **Esc**
    faction is currently unavailable» o «Esta facción no está disponible»). Este
    es el punto **más importante**: es lo que le dice al programa «sigue
    cerrado».
+   - Con ese aviso aún en pantalla, apunta también el botón **«Aceptar»/«OK»**
+     que lo cierra (opcional, pero recomendado): así la app puede cerrar el
+     aviso y volver a intentarlo en bucle.
 4. Si quieres, apunta también los mensajes de «estás yendo demasiado rápido»
    (throttling), «ese nombre ya está en uso» y «ya tienes un personaje de la
    Alianza» (opcionales, con Esc se saltan).
