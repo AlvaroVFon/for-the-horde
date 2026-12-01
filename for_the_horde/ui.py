@@ -23,7 +23,7 @@ from .automation import (
     EngineEvent,
     describe_calibration,
 )
-from .calibration import CalibrationWizard
+from .calibration import STEPS, CalibrationWizard
 from .config import (
     REQUIRED_TARGETS,
     VALID_RULESETS,
@@ -458,7 +458,25 @@ class App(tk.Tk):
             messagebox.showinfo("En marcha", "Para el asistente antes de calibrar.", parent=self)
             return
         self.log("Abriendo calibración…")
-        CalibrationWizard(self, self.data_dir, on_done=self._calibration_done, existing=self.calibration)
+        start_step = 0
+        if self.calibration is not None and self.calibration.targets:
+            missing = [s for s in STEPS if s.key not in self.calibration.targets]
+            if missing and messagebox.askyesno(
+                "Calibración incompleta",
+                "Tu calibración guardada no tiene:\n  "
+                + "\n  ".join(s.title for s in missing)
+                + "\n\n¿Empezar directamente por el primero que falta?"
+                "\n\nSí = solo los puntos nuevos · No = revisar todo desde el principio.",
+                parent=self,
+            ):
+                start_step = STEPS.index(missing[0])
+        CalibrationWizard(
+            self,
+            self.data_dir,
+            on_done=self._calibration_done,
+            existing=self.calibration,
+            start_step=start_step,
+        )
 
     def _calibration_done(self, cal) -> None:
         self.calibration = cal
