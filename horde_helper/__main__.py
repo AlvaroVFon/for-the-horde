@@ -5,8 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import __app_name__, __version__
-from . import paths
+from . import __app_name__, __version__, paths
 
 
 def _selftest() -> int:

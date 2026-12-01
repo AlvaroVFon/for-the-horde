@@ -27,6 +27,8 @@ POS = {
     "created": (640, 300),
     "lock": (640, 170),
     "alliance": (640, 170),
+    "throttle": (640, 170),
+    "name_taken": (640, 170),
 }
 
 SIZES = {
@@ -38,6 +40,8 @@ SIZES = {
     "created": (240, 70),
     "lock": (620, 56),
     "alliance": (680, 56),
+    "throttle": (680, 56),
+    "name_taken": (620, 56),
 }
 
 STANDARD = ("horde", "race", "class", "name", "create", "created", "lock")
@@ -142,12 +146,12 @@ class FakeSource:
 
 @pytest.fixture()
 def setup(tmp_path):
-    keys = (*STANDARD, "alliance")
+    keys = (*STANDARD, "alliance", "throttle", "name_taken")
     patches = {key: texture(*SIZES[key], seed=i + 1) for i, key in enumerate(keys)}
     cal = Calibration(window=WindowInfo(title="World of Warcraft", exe="wow.exe", client_w=W, client_h=H))
     for key in keys:
         w, h = SIZES[key]
-        wide = key in {"lock", "alliance", "created"}
+        wide = key in {"lock", "alliance", "created", "throttle", "name_taken"}
         save_patch(tmp_path / "patches" / f"{key}.npy", patches[key])
         cal.targets[key] = Target(
             x_frac=POS[key][0] / W,
@@ -155,15 +159,20 @@ def setup(tmp_path):
             w=w,
             h=h,
             patch=f"patches/{key}.npy",
-            threshold=0.86 if key in {"lock", "alliance", "created"} else 0.82,
+            threshold=0.86 if wide else 0.82,
             rx_frac=0.30 if wide else 0.06,
             ry_frac=0.03,
         )
 
+    def screen(*extra: str) -> np.ndarray:
+        return render(patches, ("horde", "race", "class", "name", "create", *extra))
+
     screens = {
-        "locked": render(patches, ("horde", "race", "class", "name", "create", "lock")),
+        "locked": screen("lock"),
         "created": render(patches, ("created",)),
-        "alliance": render(patches, ("horde", "race", "class", "name", "create", "alliance")),
+        "alliance": screen("alliance"),
+        "throttle": screen("throttle"),
+        "name_taken": screen("name_taken"),
         "blank": background(),
     }
     return tmp_path, cal, patches, screens
@@ -240,6 +249,29 @@ def test_unknown_screen_stops_instead_of_clicking_blindly(setup) -> None:
 
     assert engine.finished_reason == "unknown"
     assert engine.attempts == 1
+
+
+def test_throttle_waits_and_keeps_going(setup) -> None:
+    tmp_path, cal, _patches, screens = setup
+    events = []
+    engine, io, _clock = make_engine(tmp_path, cal, screens, after_create="throttle", events=events)
+
+    engine.run(max_attempts=1)
+
+    assert engine.finished_reason == "limit"
+    assert any(e.kind == "result" and e.data.get("result") == "throttle" for e in events)
+    assert len(io.clicks) == 5
+
+
+def test_name_taken_tries_a_different_name(setup) -> None:
+    tmp_path, cal, _patches, screens = setup
+    engine, io, _clock = make_engine(tmp_path, cal, screens, after_create="name_taken")
+
+    engine.run(max_attempts=2)
+
+    assert engine.finished_reason == "limit"
+    assert len(io.typed) == 2
+    assert io.typed[0] != io.typed[1]
 
 
 def test_stop_request_stops_between_clicks(setup) -> None:

@@ -369,27 +369,41 @@ class Engine:
 
     def _wait_result(self) -> AttemptResult:
         deadline = self.clock() + self.cfg.settle_s
+        pending: AttemptResult | None = None
+        streak = 0
         while self.clock() < deadline:
             self._sleep_short(0.4)
             self._check_stop()
             img = self.io.screenshot()
-            result = self._classify(img)
-            if result is not AttemptResult.UNKNOWN:
+            result, confident = self._classify(img)
+            if result is AttemptResult.UNKNOWN:
+                pending, streak = None, 0
+                continue
+            if confident:
+                return result
+            # Heurística (p. ej. «ya no veo el botón Crear»): exigimos dos
+            # capturas seguidas para no confundir una animación con un éxito.
+            if result is pending:
+                streak += 1
+            else:
+                pending, streak = result, 1
+            if streak >= 2:
                 return result
         return AttemptResult.UNKNOWN
 
-    def _classify(self, img: np.ndarray) -> AttemptResult:
+    def _classify(self, img: np.ndarray) -> tuple[AttemptResult, bool]:
+        """Interpreta la pantalla. El segundo valor indica si es fiable."""
         for key, code in ERROR_TARGETS:
             if key in self.calib.targets and self._seen(img, key):
-                return AttemptResult(code)
+                return AttemptResult(code), True
         if T_CREATED in self.calib.targets and self._seen(img, T_CREATED):
-            return AttemptResult.CREATED
-        # Si el botón de crear ya no está, es que hemos salido de la pantalla
-        # de creación (lista de personajes o pantalla de carga).
+            return AttemptResult.CREATED, True
+        # Si el botón de crear ya no está, probablemente hemos salido de la
+        # pantalla de creación (lista de personajes o pantalla de carga).
         if T_CREATE in self.calib.targets and not self._seen(img, T_CREATE):
-            self._log("No veo el botón «Crear personaje»: asumo que se creó.")
-            return AttemptResult.CREATED
-        return AttemptResult.UNKNOWN
+            self._log("No veo el botón «Crear personaje»: parece que se creó.")
+            return AttemptResult.CREATED, False
+        return AttemptResult.UNKNOWN, False
 
     # -- esperas -----------------------------------------------------------
     def _interval_for(self, status) -> float:

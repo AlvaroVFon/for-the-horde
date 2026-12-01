@@ -17,7 +17,7 @@ from . import __app_name__, __version__, paths
 from .api import ATTRIBUTION, Status, StatusPoller
 from .automation import Engine, EngineEvent, describe_calibration
 from .calibration import CalibrationWizard
-from .config import Config, load_calibration, load_config, save_config, VALID_RULESETS
+from .config import VALID_RULESETS, Config, load_calibration, load_config, save_config
 from .gameio import IS_WINDOWS, create_game_io
 
 COLORS = {
@@ -223,6 +223,8 @@ class App(tk.Tk):
         controls.pack(fill="x", pady=2)
         self.btn_calibrate = ttk.Button(controls, text="Calibrar…", command=self._open_calibration)
         self.btn_calibrate.pack(side="left")
+        self.btn_check = ttk.Button(controls, text="Comprobar", command=self._check_calibration)
+        self.btn_check.pack(side="left", padx=(6, 0))
         self.btn_test = ttk.Button(controls, text="Probar 1 intento", command=lambda: self.start(max_attempts=1))
         self.btn_test.pack(side="left", padx=6)
         self.btn_start = ttk.Button(controls, text="▶  Iniciar (F9)", command=self.start)
@@ -337,14 +339,23 @@ class App(tk.Tk):
         self._set_running(False)
         if reason == "created":
             play_alarm(self.cfg.alarm_repeats)
-            self.attributes("-topmost", True)
             self.after(300, self._celebrate)
         elif reason == "unknown":
             play_alarm(2)
-            self.after(300, lambda: messagebox.showwarning("Revisa la pantalla", ev.text, parent=self))
+            self.after(300, lambda: (self._raise_window(), messagebox.showwarning("Revisa la pantalla", ev.text, parent=self)))
+
+    def _raise_window(self) -> None:
+        """Trae la ventana de la app al frente (sin dejarla siempre encima)."""
+        try:
+            self.deiconify()
+            self.attributes("-topmost", True)
+            self.lift()
+            self.focus_force()
+        except tk.TclError:
+            pass
 
     def _celebrate(self) -> None:
-        self.attributes("-topmost", False)
+        self._raise_window()
         messagebox.showinfo(
             "¡HORDA CREADA!",
             "Se ha creado un personaje de la Horda.\n\n"
@@ -352,6 +363,10 @@ class App(tk.Tk):
             "definitivo con calma. ¡Por la Horda!",
             parent=self,
         )
+        try:
+            self.attributes("-topmost", False)
+        except tk.TclError:
+            pass
 
     def _set_running(self, running: bool) -> None:
         state = ["disabled"] if running else ["!disabled"]
@@ -427,6 +442,59 @@ class App(tk.Tk):
 
     def _open_settings(self) -> None:
         SettingsDialog(self)
+
+    def _check_calibration(self) -> None:
+        """Captura la pantalla y dice qué puntos de la calibración se ven ahora."""
+        if self.calibration is None:
+            messagebox.showwarning("Sin calibrar", "Primero pulsa «Calibrar…».", parent=self)
+            return
+        if self.engine_thread and self.engine_thread.is_alive():
+            messagebox.showinfo("En marcha", "Para el asistente antes de comprobar.", parent=self)
+            return
+
+        self.log("Comprobando calibración sobre una captura actual…")
+
+        def run() -> None:
+            try:
+                io = create_game_io(dry_run=self.dry_run or not IS_WINDOWS)
+                io.attach()
+                engine = Engine(
+                    io=io,
+                    calibration=self.calibration,
+                    config=self.cfg,
+                    source=None,
+                    data_dir=self.data_dir,
+                )
+                engine._rect = io.client_rect()
+                img = io.screenshot()
+                try:
+                    from .vision import encode_png
+
+                    (self.data_dir / "ultima-captura.png").write_bytes(encode_png(img))
+                except Exception:
+                    pass
+
+                missing = 0
+                for key in self.calibration.targets:
+                    pos = engine._locate(img, key)
+                    if pos is None:
+                        missing += 1
+                        self._engine_log(f"  {key}: NO encontrado")
+                    else:
+                        self._engine_log(f"  {key}: encontrado en {pos[0]},{pos[1]}")
+                self._engine_log(
+                    "Todo localizado. Puedes iniciar."
+                    if missing == 0
+                    else f"{missing} punto(s) sin localizar: recalibra esa zona o revisa el tamaño de la ventana."
+                )
+                self._engine_log(f"Captura guardada en {self.data_dir / 'ultima-captura.png'}")
+            except Exception as exc:
+                self._engine_log(f"Comprobación fallida: {exc}")
+
+        threading.Thread(target=run, name="check-calibration", daemon=True).start()
+
+    def _engine_log(self, text: str) -> None:
+        self.events.put(("engine", EngineEvent("log", text)))
 
     def _on_ruleset(self, _event=None) -> None:
         label = self.ruleset_var.get()

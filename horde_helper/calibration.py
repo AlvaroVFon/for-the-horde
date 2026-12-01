@@ -20,7 +20,7 @@ import numpy as np
 
 from . import paths
 from .config import Calibration, Target, WindowInfo, save_calibration
-from .gameio import Capture, IS_WINDOWS, find_game_window, grab_full, take_patch
+from .gameio import IS_WINDOWS, Capture, find_game_window, grab_full, take_patch
 from .vision import encode_png, save_patch
 
 
@@ -173,6 +173,16 @@ class CalibrationWizard(tk.Toplevel):
         self._capturing = False
         self._f2_was_down = False
         self._thumb: tk.PhotoImage | None = None
+
+        if not IS_WINDOWS:
+            messagebox.showerror(
+                "Solo Windows",
+                "La calibración captura la pantalla y guarda coordenadas de la ventana del juego: "
+                "solo está disponible en Windows.",
+                parent=master,
+            )
+            self.destroy()
+            return
 
         window = find_game_window()
         if window is None:

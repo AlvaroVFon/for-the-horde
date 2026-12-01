@@ -69,6 +69,10 @@ vez:
 Consejo: pon la ventana del asistente arrimada a una esquina y no cambies el
 tamaño ni la escala de UI de WoW después de calibrar.
 
+Cuando termines, pulsa **«Comprobar»**: hace una captura real, dice qué puntos
+encuentra y guarda `data/ultima-captura.png` para que veas exactamente lo que ve
+la app. Si algo sale «NO encontrado», recalibra ese punto.
+
 ## Uso diario
 
 1. Abre WoW en la pantalla de creación de personaje con la **Horda ya
