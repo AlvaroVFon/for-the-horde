@@ -4,5 +4,5 @@ La app vigila el estado del lock de facción en hordeopen.com y, cuando detecta
 una ventana, intenta crear un personaje de la Horda en la ventana de WoW.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __app_name__ = "For The Horde"
