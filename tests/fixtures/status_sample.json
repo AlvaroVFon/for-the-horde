@@ -1,0 +1,1523 @@
+{
+  "attribution": "Data by Horde Open (https://hordeopen.com). Free to use in your bots and sites, please credit and link hordeopen.com. Contact: https://discord.gg/uet6KyTzP",
+  "generatedAt": "2026-12-01T08:40:34.412Z",
+  "collectedAt": "2026-12-01T08:30:11.148Z",
+  "rulesets": {
+    "eu-pvp": {
+      "key": "eu-pvp",
+      "name": "EU PvP",
+      "state": "locked",
+      "reason": "web",
+      "at": "2026-12-01T08:38:29.245Z",
+      "basis": "2026-12-01T08:38:29.245Z",
+      "lastOpen": "2026-12-01T05:26:13.950Z",
+      "lastLock": "2026-12-01T08:38:29.245Z",
+      "baseline": {
+        "state": "locked",
+        "at": "2026-11-17T12:45:00Z",
+        "src": "eu-forum",
+        "note": {
+          "cs": "Hráči na EU fóru hlásí zámek",
+          "en": "Players on the EU forum report the lock"
+        },
+        "url": "https://eu.forums.blizzard.com/en/wow/t/the-faction-lock-eu-pvp-still-in-effect/643634"
+      },
+      "counts": {
+        "openers": 0,
+        "lockers": 0
+      },
+      "pending": null,
+      "recent": [
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:38:29.245Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:37:44.626Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:36:50.290Z",
+          "via": "web",
+          "ok": true
+        }
+      ],
+      "census": {
+        "rio": {
+          "horde": 689731,
+          "alliance": 665200,
+          "pct": 50.9,
+          "at": "2026-11-23T05:15:00.000Z",
+          "url": "https://forever.raider.io/population/eu/pvp"
+        },
+        "ah": {
+          "pct": 53.7,
+          "days": 3,
+          "at": "2026-12-01T08:18:34.538Z",
+          "url": "https://ahledger.com/wow-forever/economy?utm_source=ahledger_api&utm_medium=api&utm_campaign=economy"
+        },
+        "wc": {
+          "horde": 738325,
+          "alliance": 496963,
+          "pct": 59.8,
+          "week": 131200,
+          "at": "2026-12-01T08:20:04.617Z",
+          "url": "https://wowcensus.io/forever/realms/eu/pvp"
+        },
+        "t60": {
+          "pct": 59.8,
+          "horde": 738325,
+          "alliance": 496963,
+          "at": "2026-12-01T08:20:04.943Z",
+          "url": "https://www.60.tools/population"
+        }
+      },
+      "chance": {
+        "score": 40,
+        "index": 51.6,
+        "level": "mid"
+      },
+      "history": [
+        {
+          "d": "2026-11-29",
+          "wc": 60.3,
+          "ah": 54,
+          "t60": 40
+        },
+        {
+          "d": "2026-11-30",
+          "wc": 59.8,
+          "ah": 54,
+          "t60": 59.8
+        },
+        {
+          "d": "2026-12-01",
+          "wc": 59.8,
+          "ah": 53.7,
+          "t60": 59.8
+        }
+      ],
+      "seed": [
+        [
+          "2026-11-10",
+          60
+        ],
+        [
+          "2026-11-11",
+          57
+        ],
+        [
+          "2026-11-12",
+          55
+        ],
+        [
+          "2026-11-13",
+          55
+        ],
+        [
+          "2026-11-14",
+          55
+        ],
+        [
+          "2026-11-15",
+          54
+        ],
+        [
+          "2026-11-16",
+          54
+        ],
+        [
+          "2026-11-17",
+          54
+        ],
+        [
+          "2026-11-18",
+          54
+        ],
+        [
+          "2026-11-19",
+          54
+        ],
+        [
+          "2026-11-20",
+          54
+        ]
+      ]
+    },
+    "eu-rppvp": {
+      "key": "eu-rppvp",
+      "name": "EU RP-PvP",
+      "state": "locked",
+      "reason": "web",
+      "at": "2026-12-01T03:58:01.760Z",
+      "basis": "2026-12-01T06:32:03.985Z",
+      "lastOpen": "2026-11-25T13:25:37.555Z",
+      "lastLock": "2026-12-01T03:58:01.760Z",
+      "baseline": {
+        "state": "maybe",
+        "at": "2026-11-10T02:06:00Z",
+        "src": "blizzard",
+        "note": {
+          "cs": "Blizzard tu omezuje Alianci, Horda by měla jít (neověřeno)",
+          "en": "Blizzard restricts Alliance here, Horde should be possible (unverified)"
+        },
+        "url": "https://www.warcrafttavern.com/forever/news/blizzard-addresses-pvp-faction-balance-concerns-in-wow-forever/"
+      },
+      "counts": {
+        "openers": 0,
+        "lockers": 0
+      },
+      "pending": null,
+      "recent": [
+        {
+          "result": "open",
+          "at": "2026-12-01T06:32:03.985Z",
+          "via": "web",
+          "ok": false
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T03:58:01.760Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "open",
+          "at": "2026-12-01T00:07:01.186Z",
+          "via": "web",
+          "ok": false
+        }
+      ],
+      "census": {
+        "rio": {
+          "horde": 29994,
+          "alliance": 26413,
+          "pct": 53.2,
+          "at": "2026-11-23T05:15:00.000Z",
+          "url": "https://forever.raider.io/population/eu/pvp-rp"
+        },
+        "ah": null,
+        "wc": {
+          "horde": 31581,
+          "alliance": 22269,
+          "pct": 58.6,
+          "week": 7379,
+          "at": "2026-12-01T08:20:04.617Z",
+          "url": "https://wowcensus.io/forever/realms/eu/rp-pvp"
+        },
+        "t60": {
+          "pct": 58.6,
+          "horde": 31581,
+          "alliance": 22269,
+          "at": "2026-12-01T08:20:04.943Z",
+          "url": "https://www.60.tools/population"
+        }
+      },
+      "chance": {
+        "score": 13,
+        "index": 53.2,
+        "level": "low"
+      },
+      "history": [
+        {
+          "d": "2026-11-29",
+          "wc": 58.6,
+          "t60": 52.7
+        },
+        {
+          "d": "2026-11-30",
+          "wc": 58.6,
+          "t60": 58.6
+        },
+        {
+          "d": "2026-12-01",
+          "wc": 58.6,
+          "t60": 58.6
+        }
+      ],
+      "seed": null
+    },
+    "us-pvp": {
+      "key": "us-pvp",
+      "name": "US PvP",
+      "state": "locked",
+      "reason": "web",
+      "at": "2026-12-01T08:40:31.159Z",
+      "basis": "2026-12-01T08:40:31.159Z",
+      "lastOpen": "2026-12-01T07:16:37.248Z",
+      "lastLock": "2026-12-01T08:40:31.159Z",
+      "baseline": {
+        "state": "locked",
+        "at": "2026-11-10T02:05:00Z",
+        "src": "blizzard",
+        "note": {
+          "cs": "Blizzard omezuje Hordu na NA PvP",
+          "en": "Blizzard restricts Horde on NA PvP"
+        },
+        "url": "https://www.warcrafttavern.com/forever/news/blizzard-addresses-pvp-faction-balance-concerns-in-wow-forever/"
+      },
+      "counts": {
+        "openers": 0,
+        "lockers": 0
+      },
+      "pending": null,
+      "recent": [
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:40:31.159Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:38:36.727Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T08:33:58.365Z",
+          "via": "web",
+          "ok": true
+        }
+      ],
+      "census": {
+        "rio": {
+          "horde": 567612,
+          "alliance": 532373,
+          "pct": 51.6,
+          "at": "2026-11-23T05:15:00.000Z",
+          "url": "https://forever.raider.io/population/us/pvp"
+        },
+        "ah": {
+          "pct": 52,
+          "days": 3,
+          "at": "2026-12-01T08:18:34.538Z",
+          "url": "https://ahledger.com/wow-forever/economy?utm_source=ahledger_api&utm_medium=api&utm_campaign=economy"
+        },
+        "wc": {
+          "horde": 433266,
+          "alliance": 609695,
+          "pct": 41.5,
+          "week": 98766,
+          "at": "2026-12-01T08:20:04.617Z",
+          "url": "https://wowcensus.io/forever/realms/us/pvp"
+        },
+        "t60": {
+          "pct": 41.5,
+          "horde": 433266,
+          "alliance": 609695,
+          "at": "2026-12-01T08:20:04.943Z",
+          "url": "https://www.60.tools/population"
+        }
+      },
+      "chance": {
+        "score": 38,
+        "index": 51.7,
+        "level": "mid"
+      },
+      "history": [
+        {
+          "d": "2026-11-29",
+          "wc": 41.3,
+          "ah": 52.9,
+          "t60": 37.2
+        },
+        {
+          "d": "2026-11-30",
+          "wc": 41.5,
+          "ah": 52.5,
+          "t60": 41.5
+        },
+        {
+          "d": "2026-12-01",
+          "wc": 41.5,
+          "ah": 52,
+          "t60": 41.5
+        }
+      ],
+      "seed": [
+        [
+          "2026-11-10",
+          61
+        ],
+        [
+          "2026-11-11",
+          59
+        ],
+        [
+          "2026-11-12",
+          58
+        ],
+        [
+          "2026-11-13",
+          57
+        ],
+        [
+          "2026-11-14",
+          57
+        ],
+        [
+          "2026-11-15",
+          56
+        ],
+        [
+          "2026-11-16",
+          56
+        ],
+        [
+          "2026-11-17",
+          55
+        ],
+        [
+          "2026-11-18",
+          55
+        ],
+        [
+          "2026-11-19",
+          55
+        ],
+        [
+          "2026-11-20",
+          55
+        ]
+      ]
+    },
+    "us-rppvp": {
+      "key": "us-rppvp",
+      "name": "US RP-PvP",
+      "state": "locked",
+      "reason": "web",
+      "at": "2026-12-01T06:47:18.675Z",
+      "basis": "2026-12-01T06:47:18.675Z",
+      "lastOpen": "2026-11-22T08:27:32.578Z",
+      "lastLock": "2026-12-01T06:47:18.675Z",
+      "baseline": {
+        "state": "locked",
+        "at": "2026-11-10T02:05:00Z",
+        "src": "blizzard",
+        "note": {
+          "cs": "Blizzard omezuje Hordu na NA PvP rulesetech",
+          "en": "Blizzard restricts Horde on NA PvP rulesets"
+        },
+        "url": "https://www.warcrafttavern.com/forever/news/blizzard-addresses-pvp-faction-balance-concerns-in-wow-forever/"
+      },
+      "counts": {
+        "openers": 0,
+        "lockers": 0
+      },
+      "pending": null,
+      "recent": [
+        {
+          "result": "locked",
+          "at": "2026-12-01T06:47:18.675Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T05:59:19.141Z",
+          "via": "web",
+          "ok": true
+        },
+        {
+          "result": "locked",
+          "at": "2026-12-01T05:57:54.808Z",
+          "via": "web",
+          "ok": true
+        }
+      ],
+      "census": {
+        "rio": {
+          "horde": 76101,
+          "alliance": 69808,
+          "pct": 52.2,
+          "at": "2026-11-23T05:15:00.000Z",
+          "url": "https://forever.raider.io/population/us/pvp-rp"
+        },
+        "ah": {
+          "pct": 51.1,
+          "days": 1,
+          "at": "2026-12-01T08:18:34.538Z",
+          "url": "https://ahledger.com/wow-forever/economy?utm_source=ahledger_api&utm_medium=api&utm_campaign=economy"
+        },
+        "wc": {
+          "horde": 99591,
+          "alliance": 150021,
+          "pct": 39.9,
+          "week": 20183,
+          "at": "2026-12-01T08:20:04.617Z",
+          "url": "https://wowcensus.io/forever/realms/us/rp-pvp"
+        },
+        "t60": {
+          "pct": 39.9,
+          "horde": 99591,
+          "alliance": 150021,
+          "at": "2026-12-01T08:20:04.943Z",
+          "url": "https://www.60.tools/population"
+        }
+      },
+      "chance": {
+        "score": 35,
+        "index": 51.9,
+        "level": "mid"
+      },
+      "history": [
+        {
+          "d": "2026-11-29",
+          "wc": 40.8,
+          "ah": 51.1,
+          "t60": 40.9
+        },
+        {
+          "d": "2026-11-30",
+          "wc": 39.9,
+          "ah": 51.1,
+          "t60": 39.9
+        },
+        {
+          "d": "2026-12-01",
+          "wc": 39.9,
+          "ah": 51.1,
+          "t60": 39.9
+        }
+      ],
+      "seed": null
+    }
+  },
+  "mentions": [
+    {
+      "id": "usf31125447",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "The PVP Server Faction Lockout Made Me Quit",
+      "text": "I made it to level 35 and decided I'm out. I came back after years and want to play the game but the faction lockout is keeping me from playing with anyone I know and I'm quitting. I wanted to play Horde on the PVP ruleset where all my IRL friends were. I coul",
+      "url": "https://us.forums.blizzard.com/en/wow/t/the-pvp-server-faction-lockout-made-me-quit/2434125/1",
+      "at": "2026-12-01T01:54:06.483Z",
+      "by": "GunKanade"
+    },
+    {
+      "id": "usf31119995",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "PvP Faction Balance Updates - November 10",
+      "text": "I looked it up and on US pvp ruleset it is 55% horde at level 60. Its possible alliance could survive with those numbers but not likely given how things have played out in the past and again the change with shards has led to more griefing than I ever encounter",
+      "url": "https://us.forums.blizzard.com/en/wow/t/pvp-faction-balance-updates-november-10/2408781/1517",
+      "at": "2026-11-30T19:32:27.409Z",
+      "by": "Isachar"
+    },
+    {
+      "id": "usf31109139",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Douggy Talks- PVP server imbalance",
+      "text": "So horde is still locked, that sucks for sure, but lets be real here, it is saving pvp servers. if the imbalance gets too bad then it collapses, and no, realms dont fix that, the only realms that managed to have that in retail through old xpacs were also popul",
+      "url": "https://us.forums.blizzard.com/en/wow/t/douggy-talks-pvp-server-imbalance/2432913/1",
+      "at": "2026-11-29T21:49:03.306Z",
+      "by": "CrashBandi"
+    },
+    {
+      "id": "usf31108174",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Proposal: Dynamic Faction Equilibrium System (DFES)",
+      "text": "I assure you that I completely understand the purpose of faction balance. The objective is to prevent one faction from dominating the world and making the experience miserable for the opposing faction. However, despite the current restrictions, we still have a",
+      "url": "https://us.forums.blizzard.com/en/wow/t/proposal-dynamic-faction-equilibrium-system-dfes/2432063/5",
+      "at": "2026-11-29T20:15:50.199Z",
+      "by": "Kiddeath"
+    },
+    {
+      "id": "euf6542830",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-pvp",
+      "kind": "locked",
+      "title": "You have days before returning players unsub: some things killing Forever PvP right now",
+      "text": "Comejamón: 5. Severe faction imbalance hurts queue times and Alliance competitive drive. There is a lopsided population imbalance: Horde BG queues are unbearable while Alliance queues are very short. That instant access also makes Alliance players approach mat",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/you-have-days-before-returning-players-unsub-some-things-killing-forever-pvp-right-now/646753/6",
+      "at": "2026-11-29T14:02:39.100Z",
+      "by": "Raptor"
+    },
+    {
+      "id": "euf6542792",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-pvp",
+      "kind": "locked",
+      "title": "You have days before returning players unsub: some things killing Forever PvP right now",
+      "text": "1. Burst mechanics speed up combat beyond Classic and punish DoT-based specs. Introducing heavy burst makes fights faster than in Classic and disproportionately hurts classes that rely on damage-over-time effects, such as warlocks, which need time for their da",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/you-have-days-before-returning-players-unsub-some-things-killing-forever-pvp-right-now/646753/1",
+      "at": "2026-11-29T13:48:42.111Z",
+      "by": "Asintomático"
+    },
+    {
+      "id": "euf6542466",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-rppvp",
+      "kind": "locked",
+      "title": "The WoW forum has defeated me",
+      "text": "How is the RP PvP realm? I am locked out of normal PvP due to the Horde lock so cant play with my friends and guild mates (thanks blizz) I have a placeholder toon made on RP PVP but unsure what the population is like and whether or not it would be time well sp",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/the-wow-forum-has-defeated-me/646726/5",
+      "at": "2026-11-29T10:58:28.575Z",
+      "by": "Pict"
+    },
+    {
+      "id": "usf31098978",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Proposal: Dynamic Faction Equilibrium System (DFES)",
+      "text": "Proposal: Dynamic Faction Equilibrium System (DFES) World of Warcraft Forever — A Sustainable Solution to Faction Population Imbalance The Problem Faction population imbalance",
+      "url": "https://us.forums.blizzard.com/en/wow/t/proposal-dynamic-faction-equilibrium-system-dfes/2432063/1",
+      "at": "2026-11-28T22:25:49.113Z",
+      "by": "Kiddeath"
+    },
+    {
+      "id": "usf31097257",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "1st month wasted because my wife cant join me",
+      "text": "Started on the PVP ruleset as horde. Gifted my wife wow, but she cant join me due to the pvp ruleset being locked on horde. I can start over on normal with her, sure, just wasted all that time I spent leveling up toons on the PVP server. Already ruined Thanksg",
+      "url": "https://us.forums.blizzard.com/en/wow/t/1st-month-wasted-because-my-wife-cant-join-me/2431933/1",
+      "at": "2026-11-28T20:47:40.365Z",
+      "by": "Rakanishu"
+    },
+    {
+      "id": "usf31096193",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Its kinda crazy that like 80% of the posts here are about dungeon xp",
+      "text": "Right? What happened to all the posts about being locked out of playing Horde on PvP? I miss those days.",
+      "url": "https://us.forums.blizzard.com/en/wow/t/its-kinda-crazy-that-like-80-of-the-posts-here-are-about-dungeon-xp/2427416/108",
+      "at": "2026-11-28T19:00:05.063Z",
+      "by": "SedrynTyros"
+    },
+    {
+      "id": "usf31096026",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Server Imbalance",
+      "text": "I would guess it's going to be the only place for alliance pvp eventually. We will see though. Right now new players are rolling alliance on PvP without really understanding what is going on. While 20 year veterans are still waiting out the horde lockout. Even",
+      "url": "https://us.forums.blizzard.com/en/wow/t/server-imbalance/2431762/6",
+      "at": "2026-11-28T18:45:07.789Z",
+      "by": "Midnitewater"
+    },
+    {
+      "id": "usf31094341",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Horde windshaper feral feels broken",
+      "text": "Fumpling: 3. You cannot make a Horde character on the PvP ruleset. How did you make a bug post a complain thread about the faction lock?",
+      "url": "https://us.forums.blizzard.com/en/wow/t/horde-windshaper-feral-feels-broken/2431642/2",
+      "at": "2026-11-28T15:40:39.829Z",
+      "by": "Arzi"
+    },
+    {
+      "id": "usf31094233",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Need vs Greed",
+      "text": "ild relationships and trust with your group instead of having it enforced by a system is the desire. People like risk and risk mitigation; that's why Horde PvPers who are locked out refuse to play Horde PvE, was never about ganking, it's about the world having",
+      "url": "https://us.forums.blizzard.com/en/wow/t/need-vs-greed/2429918/116",
+      "at": "2026-11-28T15:26:48.897Z",
+      "by": "GuyWonder"
+    },
+    {
+      "id": "usf31093839",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Horde windshaper feral feels broken",
+      "text": "i am not good at communicating so i used ai to help me explain my frustration using words 1. Feral's opener can fail. Rogue's cannot. Ravage is a special attack. It rolls the hit table. It can be missed, dodged, or parried. If Ravage is parried or dodged: you ",
+      "url": "https://us.forums.blizzard.com/en/wow/t/horde-windshaper-feral-feels-broken/2431642/1",
+      "at": "2026-11-28T14:38:45.843Z",
+      "by": "iR3mix3D"
+    },
+    {
+      "id": "usf31090928",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "50.9:49.1 Horde to Alliance... can we unlock horde yet!?",
+      "text": "You cant make a horde and alliance character on pvp, its either or. You are suggesting all their friends delete their horde at least mid 30s and start over?",
+      "url": "https://us.forums.blizzard.com/en/wow/t/509491-horde-to-alliance-can-we-unlock-horde-yet/2425299/107",
+      "at": "2026-11-28T04:28:39.360Z",
+      "by": "omegalpha"
+    },
+    {
+      "id": "usf31090247",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "Wow Forever Horde PvP Lockout plan isn't working",
+      "text": "Wulvaryn: The lockout clearly isn't working. I mean the fact you cant make a character on the overpopulated side is 100% proof its working perfectly. It was proven in anniversary that it kept a fairly healthy server compared to a bunch of single faction server",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-horde-pvp-lockout-plan-isnt-working/2422525/23",
+      "at": "2026-11-28T02:59:13.398Z",
+      "by": "SynS"
+    },
+    {
+      "id": "euf6539470",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-pvp",
+      "kind": "locked",
+      "title": "I bought epic skyborn pack and I'm not allowed to play with friends",
+      "text": "Forever released 23 days ago now and i'm not able to make horde character on pvp realm yet to join my friends. I bought the epic skyborn pack just to watch my friend play on a server we all agreed to play on, I tryed to make my first character the 5th november",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/i-bought-epic-skyborn-pack-and-im-not-allowed-to-play-with-friends/646443/1",
+      "at": "2026-11-27T17:53:47.680Z",
+      "by": "Syfe"
+    },
+    {
+      "id": "euf6539367",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-pvp",
+      "kind": "locked",
+      "title": "PVP horde full",
+      "text": "Update: another week, still no Horde. It's been six days since I posted this. I've tried every day, morning, evening, late at night, including the “small windows” people mentioned. Nothing. Same message every time: “This faction is currently unavailable on thi",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/pvp-horde-full/644892/13",
+      "at": "2026-11-27T16:58:29.484Z",
+      "by": "Jeroen"
+    },
+    {
+      "id": "euf6538191",
+      "src": "eu-forum",
+      "lang": "en",
+      "key": "eu-pvp",
+      "kind": "locked",
+      "title": "I paid to play WoW Forever, but I can't create a Horde character on EU PvP",
+      "text": "From more that 18 years we play whit same people and same horde heroes. And now i try to create a horde … Just “faction unavailable due to population imbalance” - realy ?! Fu^^ing komunism !!!",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/i-paid-to-play-wow-forever-but-i-can%E2%80%99t-create-a-horde-character-on-eu-pvp/645001/30",
+      "at": "2026-11-27T09:43:43.665Z",
+      "by": "BaiVlad"
+    },
+    {
+      "id": "usf31079395",
+      "src": "us-forum",
+      "lang": "en",
+      "key": "us-pvp",
+      "kind": "locked",
+      "title": "About this faction lock…",
+      "text": "I do believe they are shared. Which is a positive for alliance and even more of a negative for horde. The population imbalance effects even the pve servers. So not only does this snowball on PvP rulesets it also snowballs on pve rulesets.",
+      "url": "https://us.forums.blizzard.com/en/wow/t/about-this-faction-lock%E2%80%A6/2430445/5",
+      "at": "2026-11-27T02:39:25.436Z",
+      "by": "Midnitewater"
+    }
+  ],
+  "events": [
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T08:07:04.168Z",
+      "reason": "web"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T07:56:44.246Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T07:21:18.837Z",
+      "reason": "discord"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T07:16:37.248Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T07:16:15.787Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T06:56:41.032Z",
+      "reason": "web"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T06:52:02.999Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T06:51:19.248Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T06:22:40.844Z",
+      "reason": "discord"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T06:20:38.127Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T06:20:33.745Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T06:17:32.461Z",
+      "reason": "web"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T06:16:08.327Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T06:15:59.588Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T06:14:33.325Z",
+      "reason": "web"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T06:12:07.721Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T06:12:04.861Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T05:45:02.413Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T05:42:14.272Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T05:32:36.077Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T05:30:20.448Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T05:30:11.695Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T05:24:59.760Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T05:24:30.393Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T05:20:12.395Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T05:16:26.370Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T05:15:36.256Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T05:05:11.323Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T05:00:10.256Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "maybe",
+      "at": "2026-12-01T05:00:09.447Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T04:57:57.178Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T04:57:13.200Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T04:35:39.610Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T04:33:32.440Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T04:14:13.610Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T04:07:15.669Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T03:18:40.822Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T03:16:07.197Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T03:15:00.040Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T03:04:39.350Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T02:59:27.347Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T02:58:33.865Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T02:36:56.611Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T02:34:52.805Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T02:25:00.604Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T02:22:02.426Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T01:14:32.357Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T01:13:09.318Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T00:52:01.560Z",
+      "reason": "discord"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T00:49:41.245Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T00:49:27.294Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T00:43:53.734Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T00:42:03.083Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-12-01T00:23:19.614Z",
+      "reason": "web"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T00:22:56.272Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-12-01T00:21:46.373Z",
+      "reason": "discord"
+    },
+    {
+      "key": "us-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-12-01T00:19:53.796Z",
+      "reason": "players"
+    },
+    {
+      "key": "us-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-12-01T00:18:30.168Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-11-30T23:52:17.640Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T23:50:29.945Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T23:47:40.600Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T23:46:09.395Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T23:45:34.541Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T23:43:36.849Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T23:40:17.980Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T23:39:30.573Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T23:37:17.873Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T23:35:45.848Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T23:35:08.591Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T23:34:56.885Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T23:34:09.671Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T23:33:31.001Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T22:22:04.575Z",
+      "reason": "discord"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T22:21:31.197Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T22:19:59.117Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "locked",
+      "at": "2026-11-30T22:16:19.320Z",
+      "reason": "discord"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T22:15:29.401Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "open",
+      "to": "locked",
+      "at": "2026-11-30T22:10:14.831Z",
+      "reason": "web"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "maybe",
+      "to": "open",
+      "at": "2026-11-30T22:09:32.747Z",
+      "reason": "players"
+    },
+    {
+      "key": "eu-pvp",
+      "from": "locked",
+      "to": "maybe",
+      "at": "2026-11-30T22:09:03.633Z",
+      "reason": "players"
+    }
+  ],
+  "sources": {
+    "wowhead": {
+      "ok": true,
+      "at": "2026-12-01T08:10:03.594Z"
+    },
+    "us-blue": {
+      "ok": true,
+      "at": "2026-12-01T08:30:04.150Z"
+    },
+    "eu-blue": {
+      "ok": true,
+      "at": "2026-12-01T08:30:03.877Z"
+    },
+    "us-forum": {
+      "ok": true,
+      "at": "2026-11-21T02:50:05.177Z"
+    },
+    "eu-forum": {
+      "ok": true,
+      "at": "2026-11-21T02:50:05.785Z"
+    },
+    "raiderio": {
+      "ok": false,
+      "at": "2026-12-01T08:20:04.509Z",
+      "err": "https://forever.raider.io/population/us/pvp 403",
+      "lastOk": "2026-11-23T06:00:09.368Z"
+    },
+    "ahledger": {
+      "ok": true,
+      "at": "2026-12-01T08:20:04.532Z"
+    },
+    "eu-forum-it": {
+      "ok": true,
+      "at": "2026-12-01T08:30:04.011Z"
+    },
+    "us-forum-en": {
+      "ok": true,
+      "at": "2026-12-01T08:30:05.330Z"
+    },
+    "eu-forum-fr": {
+      "ok": true,
+      "at": "2026-12-01T08:30:09.725Z"
+    },
+    "eu-forum-en": {
+      "ok": true,
+      "at": "2026-12-01T08:30:05.613Z"
+    },
+    "eu-forum-es": {
+      "ok": true,
+      "at": "2026-12-01T08:30:06.549Z"
+    },
+    "eu-forum-de": {
+      "ok": true,
+      "at": "2026-12-01T08:30:09.061Z"
+    },
+    "wowcensus": {
+      "ok": true,
+      "at": "2026-12-01T08:20:04.617Z"
+    },
+    "eu-forum-en-all": {
+      "ok": true,
+      "at": "2026-12-01T08:30:05.175Z"
+    },
+    "us-forum-en-all": {
+      "ok": true,
+      "at": "2026-12-01T08:30:07.713Z"
+    },
+    "bluesky": {
+      "ok": true,
+      "at": "2026-12-01T08:10:04.896Z"
+    },
+    "bingnews": {
+      "ok": true,
+      "at": "2026-12-01T08:10:03.909Z"
+    },
+    "warcrafttavern": {
+      "ok": true,
+      "at": "2026-12-01T08:10:03.967Z"
+    },
+    "lemmy": {
+      "ok": true,
+      "at": "2026-12-01T08:10:04.741Z"
+    },
+    "mastodon": {
+      "ok": true,
+      "at": "2026-12-01T08:10:06.188Z"
+    },
+    "restartnews": {
+      "ok": true,
+      "at": "2026-12-01T08:10:04.435Z"
+    },
+    "60tools": {
+      "ok": true,
+      "at": "2026-12-01T08:20:04.943Z"
+    },
+    "realmstatus": {
+      "ok": true,
+      "at": "2026-12-01T08:30:11.148Z"
+    },
+    "mmochampion": {
+      "ok": true,
+      "at": "2026-12-01T08:20:03.536Z"
+    },
+    "judgehype": {
+      "ok": true,
+      "at": "2026-12-01T08:20:03.493Z"
+    },
+    "massivelyop": {
+      "ok": true,
+      "at": "2026-12-01T08:20:03.796Z"
+    },
+    "buffed": {
+      "ok": true,
+      "at": "2026-12-01T08:20:03.723Z"
+    },
+    "us-firehose": {
+      "ok": true,
+      "at": "2026-12-01T08:30:04.996Z"
+    },
+    "eu-firehose": {
+      "ok": true,
+      "at": "2026-12-01T08:30:04.592Z"
+    },
+    "us-forum-pt": {
+      "ok": true,
+      "at": "2026-12-01T08:30:05.274Z"
+    },
+    "eu-forum-ru-all": {
+      "ok": true,
+      "at": "2026-12-01T08:30:04.260Z"
+    },
+    "blizzardstatus": {
+      "ok": true,
+      "at": "2026-12-01T08:30:11.148Z"
+    },
+    "build": {
+      "ok": true,
+      "at": "2026-12-01T08:30:03.899Z"
+    },
+    "hotfixes": {
+      "ok": false,
+      "at": "2026-12-01T08:10:04.234Z",
+      "err": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-6-2026 308",
+      "lastOk": "2026-11-25T23:10:04.101Z"
+    }
+  },
+  "realm": {
+    "us": {
+      "status": "online",
+      "rulesets": {
+        "pvp": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "roleplay-pvp": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "roleplay": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "normal": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        }
+      },
+      "at": "2026-12-01T08:30:11.148Z"
+    },
+    "eu": {
+      "status": "online",
+      "rulesets": {
+        "roleplay": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "roleplay-pvp": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "pvp": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        },
+        "normal": {
+          "online": true,
+          "lock": null,
+          "pop": null
+        }
+      },
+      "at": "2026-12-01T08:30:10.547Z"
+    },
+    "lastChange": {
+      "region": "eu",
+      "to": "online",
+      "at": "2026-11-25T02:40:07.259Z"
+    },
+    "change_us": {
+      "to": "online",
+      "at": "2026-11-24T15:40:08.832Z"
+    },
+    "change_eu": {
+      "to": "online",
+      "at": "2026-11-25T02:40:07.259Z"
+    }
+  },
+  "goal": {
+    "month": "2026-12",
+    "target": 50,
+    "raised": 0,
+    "cur": "€"
+  },
+  "app": true,
+  "made": {
+    "web": 2835,
+    "app": 204,
+    "total": 3039,
+    "since": "2026-11-21T22:38:44.678Z"
+  }
+}
