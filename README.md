@@ -9,6 +9,15 @@ pulsa «Crear personaje» hasta que entra. Entonces para sola y suena la alarma.
 > 👉 **¿No eres técnico?** Lee **[LEEME.md](LEEME.md)**: la misma información
 > explicada paso a paso, sin tecnicismos.
 
+## Descargar (sin instalar nada)
+
+**[HordeHelper-windows.zip](https://github.com/AlvaroVFon/for-the-horde/releases/latest)**
+— Windows 10/11, ~23 MB. Descomprimir, doble clic en `HordeHelper.exe` y seguir
+el `LEEME.md` que va dentro.
+
+El `.exe` lo compila GitHub Actions en cada push (tests incluidos), así que no
+hace falta instalar Python para usarlo.
+
 > ⚠️ **Riesgo real.** Automatizar clics puede ir contra los Términos de Uso de
 > Blizzard y conllevar sanciones en tu cuenta. Esta app **no** toca archivos del
 > juego, no inyecta código y no lee memoria, pero el riesgo existe. Úsala solo
